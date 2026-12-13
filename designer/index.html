@@ -41,6 +41,15 @@
   code{background:#f5f5f4;border-radius:4px;padding:0 4px}
   @media(min-width:901px){.stick{position:sticky;top:12px}}
 </style>
+<link rel="stylesheet" href="../lib/theme.css">
+<style>
+  .how{border:1.5px solid var(--ink);border-radius:16px}
+  .lines button{border-radius:10px}
+  .lines button.sel{border-color:var(--ink);background:#fff3cf}
+  button.x{border-color:var(--stamp)}
+  .chips button{background:#fff3cf}
+  .frow button{border-radius:10px}
+</style>
 </head>
 <body>
 <header>
@@ -288,6 +297,7 @@ stage.addEventListener("pointerup", drop); stage.addEventListener("pointercancel
 
 document.addEventListener("langchange", drawAll);
 sizeStage(); drawAll();
+CertRender.ready().then(render);
 </script>
 </body>
 </html>

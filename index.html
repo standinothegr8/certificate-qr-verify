@@ -23,6 +23,18 @@
   dt{font-size:12px;color:#71717a} dd{margin:0 0 10px;font-size:18px;font-weight:600}
   p.note{font-size:13px;color:#71717a;line-height:1.6;margin-top:18px;text-align:center}
 </style>
+<style>
+  #box{border:1.5px solid var(--ink);border-top:1.5px solid var(--ink);border-radius:18px;box-shadow:8px 9px 0 var(--ink)}
+  #icon{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;margin:0 auto;font-size:46px;font-weight:800;color:#fff;background:#aab5d6;border:3px solid var(--ink)}
+  #box.ok #icon{background:var(--mint);animation:pop .45s}
+  #box.bad #icon{background:var(--stamp)} #box.bad{animation:shake .45s}
+  #box.warn #icon{background:var(--marigold);color:var(--ink)}
+  #box.ok,#box.bad,#box.warn{border-color:var(--ink)}
+  #title{font-size:28px;font-weight:800;letter-spacing:-.01em;margin-top:14px}
+  html[lang=my] #title{letter-spacing:0;font-size:24px}
+  main .langbtn{border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);font-family:inherit}
+</style>
+<link rel="stylesheet" href="lib/theme.css">
 </head>
 <body>
 <main>

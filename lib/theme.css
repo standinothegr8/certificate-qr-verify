@@ -1,0 +1,51 @@
+/* Shared look: ink blue, stamp red, marigold and mint on cool paper.
+   The idea is a stamp desk: official paper, a round seal, one firm thump. */
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Myanmar UI";src:url(fonts/myanmar-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+1000-109F,U+200C-200D,U+25CC,U+A9E0-A9FE,U+AA60-AA7F}
+@font-face{font-family:"Myanmar UI";src:url(fonts/myanmar-700.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+1000-109F,U+200C-200D,U+25CC,U+A9E0-A9FE,U+AA60-AA7F}
+
+:root{
+  --ink:#16204f; --accent:#1c2b6b; --stamp:#e0314b; --marigold:#ffb400; --mint:#12a474;
+  --paper:#eaf0fb; --bg:#eaf0fb; --sheet:#ffffff; --line:#cfd8ee; --mute:#586189;
+  --green:#12a474; --red:#e0314b; --gold:#9a6b00;
+}
+html body{
+  font-family:"Bricolage","Myanmar UI",system-ui,sans-serif; color:var(--ink);
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%231c2b6b' stroke-opacity='.07'%3E%3Ccircle cx='60' cy='60' r='58'/%3E%3Ccircle cx='60' cy='60' r='44'/%3E%3Ccircle cx='60' cy='60' r='30'/%3E%3Ccircle cx='0' cy='0' r='44'/%3E%3Ccircle cx='120' cy='0' r='44'/%3E%3Ccircle cx='0' cy='120' r='44'/%3E%3Ccircle cx='120' cy='120' r='44'/%3E%3C/g%3E%3C/svg%3E");
+}
+html[lang=my] body{line-height:1.85}
+
+/* header */
+body > header{background:var(--accent);border-bottom:0;color:#fff;box-shadow:0 4px 0 var(--marigold)}
+body > header h1{color:#fff;font-weight:700;letter-spacing:-.01em}
+body > header p{color:#d5dcf5}
+body > header code{background:rgba(255,255,255,.14);border:0;color:#fff}
+header .navlink, header .langbtn{white-space:nowrap;flex:none;line-height:1.6;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;font-family:inherit}
+header .navlink:hover, header .langbtn:hover{background:#fff;color:var(--accent)}
+header #who{color:#d5dcf5}
+header #who button{border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-family:inherit}
+
+/* panels and controls */
+section{border:1.5px solid var(--ink);border-radius:16px}
+input,select{border:1.5px solid #aab5d6;border-radius:10px;font-family:inherit;color:var(--ink)}
+input:focus,select:focus{outline:3px solid rgba(255,180,0,.55);border-color:var(--ink)}
+button{font-family:inherit;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+button.primary{background:var(--stamp);border-color:var(--ink);color:#fff;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button.primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
+button.primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+canvas{border-color:var(--ink)}
+.hint{color:var(--mute)}
+a{color:var(--accent)}
+code{font-family:ui-monospace,Menlo,monospace}
+
+/* the seal */
+.seal{width:120px;height:120px;color:var(--stamp)}
+.seal svg{width:100%;height:100%;display:block}
+@keyframes thump{0%{transform:scale(2.6) rotate(-34deg);opacity:0}55%{transform:scale(.92) rotate(-12deg);opacity:1}75%{transform:scale(1.06) rotate(-12deg)}100%{transform:scale(1) rotate(-12deg);opacity:.92}}
+@keyframes jolt{0%,100%{transform:rotate(var(--tilt,0deg))}40%{transform:rotate(var(--tilt,0deg)) translate(2px,4px)}70%{transform:rotate(var(--tilt,0deg)) translate(-1px,-1px)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes sweep{0%{top:0;opacity:.9}100%{top:100%;opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
