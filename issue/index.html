@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Certificates</title>
+<style>
+  :root{--ink:#1c1917;--mute:#78716c;--line:#e7e5e4;--bg:#fafaf9;--accent:#1f3a5f;--green:#15803d;--red:#b91c1c;--gold:#a16207}
+  *{box-sizing:border-box} [hidden]{display:none!important}
+  body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;font-size:15px;line-height:1.5}
+  header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0} #who{font-size:13px;color:var(--mute)} #who button{margin-left:8px;padding:3px 10px;font-size:12px}
+  .wrap{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:20px;padding:20px 24px;max-width:1320px;margin:auto;align-items:start}
+  @media(max-width:880px){.wrap{grid-template-columns:1fr}}
+  section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+  label{display:block;font-size:13px;color:#44403c;margin:12px 0 4px}
+  input{width:100%;padding:9px 11px;border:1px solid #d6d3d1;border-radius:6px;font:inherit}
+  button{font:inherit;padding:10px 14px;border-radius:6px;border:1px solid #d6d3d1;background:#fff;cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;width:100%;padding:12px;margin-top:16px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .msg{font-size:13px;margin-top:10px;min-height:20px} .ok{color:var(--green)} .bad{color:var(--red)} .warn{color:var(--gold)}
+  #login{max-width:380px;margin:12vh auto;padding:0 16px}
+  canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
+  .done{border:2px solid var(--green);border-radius:8px;padding:14px;margin-bottom:14px;background:#f0fdf4} .done b{font-size:20px}
+  .hint{font-size:12px;color:var(--mute);margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="heading">Certificates</h1>
+  <div id="who" hidden><span id="whoName"></span><button id="signout">Sign out</button></div>
+</header>
+<div id="login">
+  <section>
+    <label for="pass">Staff passcode</label>
+    <input type="password" id="pass" autocomplete="current-password">
+    <button class="primary" id="signin">Sign in</button>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+</div>
+<div class="wrap" id="app" hidden>
+  <section>
+    <div id="form">
+      <div id="fields"></div>
+      <button class="primary" id="issue">Issue certificate</button>
+      <div class="hint">The serial number and QR code are added when you issue. Check the preview first: an issued certificate is recorded in the register.</div>
+    </div>
+    <div id="result" hidden>
+      <div class="done">Issued · certificate no.<br><b id="serialOut"></b></div>
+      <button class="primary" id="download" style="margin-top:0">Download PDF</button>
+      <button id="again" style="width:100%;margin-top:10px">New certificate</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </section>
+  <section><canvas id="preview" aria-label="Certificate preview"></canvas></section>
+</div>
+
+<script src="../config.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../vendor/qrcode.js"></script>
+<script src="../lib/render.js"></script>
+<script>
+const CFG = window.CERT_CONFIG || {}, TDIR = "../template/";
+const $ = id => document.getElementById(id);
+const say = (id, t, c) => { $(id).textContent = t; $(id).className = "msg " + (c || ""); };
+const todayIso = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const bg = new Image();
+let T = null, passcode = "", issued = null, bgReady = false;
+if (CFG.orgName) { $("heading").textContent = CFG.orgName + " · Certificates"; document.title = CFG.orgName + " · Certificates"; }
+
+const raw = () => Object.fromEntries(T.fields.map(f => [f.key, $("f_" + f.key).value]));
+function render() {
+  if (!T) return;
+  const c = $("preview"), g = c.getContext("2d"), k = c.width / T.page.w;
+  g.clearRect(0, 0, c.width, c.height);
+  if (bgReady) g.drawImage(bg, 0, 0, c.width, c.height);
+  CertRender.draw(g, k, T, CertRender.format(T, raw(), issued ? issued.serial : ""));
+  const q = T.qr;
+  if (issued) { g.imageSmoothingEnabled = false; g.drawImage(issued.qr, q.x * k, q.y * k, q.size * k, q.size * k); g.imageSmoothingEnabled = true; }
+  else { g.setLineDash([8, 6]); g.strokeStyle = "#a8a29e"; g.lineWidth = 2; g.strokeRect(q.x * k, q.y * k, q.size * k, q.size * k); g.setLineDash([]);
+         g.fillStyle = "#a8a29e"; g.font = `${11 * k}px system-ui`; g.textAlign = "center"; g.fillText("QR", (q.x + q.size / 2) * k, (q.y + q.size / 2 + 4) * k); }
+}
+
+async function start() {
+  try { T = await (await fetch(TDIR + "template.json", { cache: "no-store" })).json(); }
+  catch (e) { return say("loginMsg", "Could not load template/template.json.", "bad"); }
+  const c = $("preview"); c.width = 1684; c.height = Math.round(1684 * T.page.h / T.page.w);
+  for (const f of T.fields) {
+    const l = document.createElement("label"); l.htmlFor = "f_" + f.key; l.textContent = f.label + (f.required ? "" : " (optional)");
+    const i = document.createElement("input"); i.id = "f_" + f.key; i.autocomplete = "off";
+    if (f.type === "date") { i.type = "date"; i.value = todayIso(); } else if (f.type === "number") i.inputMode = "decimal";
+    i.addEventListener("input", render);
+    $("fields").append(l, i);
+  }
+  bg.onload = () => { bgReady = true; render(); };
+  bg.src = TDIR + T.background;
+  if (T.font && T.font.file) await CertRender.loadFont(`url(${TDIR}${T.font.file})`);
+  render();
+  if (!CFG.backend) say("loginMsg", "This site is not connected to a register yet. Add the web app URL to config.js.", "warn");
+}
+
+async function call(body) {
+  const r = await fetch(CFG.backend, { method: "POST", body: JSON.stringify(body) });
+  if (!r.ok) throw new Error("net");
+  return r.json();
+}
+async function signIn() {
+  const p = $("pass").value;
+  if (!CFG.backend || !p || !T) return;
+  $("signin").disabled = true; say("loginMsg", "Checking…");
+  try {
+    const r = await call({ action: "login", passcode: p });
+    if (!r.ok) return say("loginMsg", r.error || "Wrong passcode.", "bad");
+    passcode = p; $("pass").value = ""; $("whoName").textContent = r.staff; $("who").hidden = false;
+    $("login").hidden = true; $("app").hidden = false; render();
+  } catch (e) { say("loginMsg", "Could not reach the register. Check your internet connection and try again.", "bad"); }
+  finally { $("signin").disabled = false; }
+}
+$("signin").addEventListener("click", signIn);
+$("pass").addEventListener("keydown", e => { if (e.key === "Enter") signIn(); });
+$("signout").addEventListener("click", () => location.reload());
+
+$("issue").addEventListener("click", async () => {
+  const v = raw();
+  for (const f of T.fields) {
+    if (f.required && !String(v[f.key]).trim()) return say("msg", `Fill in “${f.label}”.`, "bad");
+    if (f.type === "number" && v[f.key].trim() && !/^\d+(\.\d+)?$/.test(v[f.key].trim())) return say("msg", `“${f.label}” must be a number, without commas.`, "bad");
+  }
+  const dateField = T.fields.find(f => f.type === "date");
+  const date = (dateField && v[dateField.key]) || todayIso();
+  $("issue").disabled = true; say("msg", "Recording in the register…");
+  try {
+    const r = await call({ action: "issue", passcode, date, fields: v });
+    if (!r.ok) return say("msg", r.error || "Could not issue the certificate.", "bad");
+    const site = CFG.siteUrl || new URL("../", location.href).href;
+    const link = site.replace(/\/+$/, "") + "/#" + r.token;
+    issued = { serial: r.serial, link, qr: CertRender.qrCanvas(link) };
+    $("serialOut").textContent = r.serial; $("form").hidden = true; $("result").hidden = false;
+    say("msg", "Download the PDF, then scan its QR once before handing it over.", "ok");
+    render();
+  } catch (e) {
+    say("msg", "No answer from the register. Before trying again, check the Google Sheet: the certificate may already have been recorded.", "bad");
+  } finally { $("issue").disabled = false; }
+});
+
+$("download").addEventListener("click", async () => {
+  $("download").disabled = true;
+  try {
+    const { w, h } = T.page, k = Math.max(bg.naturalWidth / w, 3);
+    const layer = document.createElement("canvas"); layer.width = Math.round(w * k); layer.height = Math.round(h * k);
+    CertRender.draw(layer.getContext("2d"), k, T, CertRender.format(T, raw(), issued.serial));
+    const doc = await PDFLib.PDFDocument.create(), page = doc.addPage([w, h]);
+    const bytes = new Uint8Array(await (await fetch(TDIR + T.background)).arrayBuffer());
+    const img = bytes[0] === 0x89 ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+    page.drawImage(img, { x: 0, y: 0, width: w, height: h });
+    page.drawImage(await doc.embedPng(layer.toDataURL("image/png")), { x: 0, y: 0, width: w, height: h });
+    const q = T.qr;
+    page.drawImage(await doc.embedPng(issued.qr.toDataURL("image/png")), { x: q.x, y: h - q.y - q.size, width: q.size, height: q.size });
+    doc.setTitle("Certificate " + issued.serial);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([await doc.save()], { type: "application/pdf" }));
+    a.download = `certificate_${issued.serial}.pdf`; a.click();
+  } catch (e) { say("msg", "Could not build the PDF. The background must be a JPEG or PNG file.", "bad"); }
+  finally { $("download").disabled = false; }
+});
+
+$("again").addEventListener("click", () => {
+  issued = null;
+  for (const f of T.fields) if (f.type !== "date") $("f_" + f.key).value = "";
+  $("form").hidden = false; $("result").hidden = true; say("msg", ""); render();
+});
+start();
+</script>
+</body>
+</html>

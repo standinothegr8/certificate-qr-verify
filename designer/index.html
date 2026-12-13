@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Certificate template designer</title>
+<style>
+  :root{--ink:#1c1917;--mute:#78716c;--line:#e7e5e4;--bg:#fafaf9;--accent:#1f3a5f;--green:#15803d;--red:#b91c1c}
+  *{box-sizing:border-box} [hidden]{display:none!important}
+  body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;font-size:14px;line-height:1.5}
+  header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 24px}
+  header h1{font-size:18px;margin:0} header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+  .wrap{display:grid;grid-template-columns:minmax(320px,400px) 1fr;gap:18px;padding:18px 24px;max-width:1400px;margin:auto;align-items:start}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}}
+  section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+  h2{font-size:14px;margin:0 0 8px}
+  label{display:block;font-size:12px;color:var(--mute);margin:8px 0 2px}
+  input,select{width:100%;padding:6px 8px;border:1px solid #d6d3d1;border-radius:6px;font:inherit}
+  input[type=color]{padding:2px;height:32px} input[type=checkbox]{width:auto}
+  button{font:inherit;padding:6px 10px;border-radius:6px;border:1px solid #d6d3d1;background:#fff;cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .grid{display:grid;gap:6px;align-items:end}
+  .frow{grid-template-columns:1.1fr 84px 1.3fr auto auto;margin-bottom:6px}
+  .four{grid-template-columns:repeat(4,1fr)}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px} .chips button{font-size:12px;padding:2px 8px}
+  .lines button{display:block;width:100%;text-align:left;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lines button.sel{border-color:var(--accent);background:#eff6ff}
+  canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff;touch-action:none;cursor:grab}
+  .hint{font-size:12px;color:var(--mute);margin-top:6px}
+  .msg{font-size:13px;margin-top:8px;min-height:18px;color:var(--green)}
+  .x{color:var(--red)}
+  @media(min-width:901px){.stick{position:sticky;top:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Certificate template designer</h1>
+  <p>Everything stays in this browser. When the layout looks right, download <code>template.json</code> and put it in the site's <code>template/</code> folder together with your background image.</p>
+</header>
+<div class="wrap">
+  <div>
+    <section>
+      <h2>1 · Background and font</h2>
+      <label for="bgFile">Certificate background (JPEG or PNG, without the text that changes)</label>
+      <input type="file" id="bgFile" accept="image/jpeg,image/png">
+      <label for="fontFile">Font file (optional: .woff2, .ttf or .otf)</label>
+      <input type="file" id="fontFile" accept=".woff2,.woff,.ttf,.otf">
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div><label for="weight">Font weight</label><select id="weight"><option>400</option><option>500</option><option selected>600</option><option>700</option></select></div>
+        <div><label for="locale">Language for dates and numbers</label><input id="locale" value="en-GB"></div>
+      </div>
+      <label for="importFile">Or continue from an existing template.json</label>
+      <input type="file" id="importFile" accept=".json,application/json">
+    </section>
+    <section>
+      <h2>2 · What staff fill in</h2>
+      <div class="grid frow" style="font-size:12px;color:var(--mute);margin-bottom:0"><span>Label</span><span>Type</span><span>Sample for preview</span><span>Req.</span><span></span></div>
+      <div id="fields"></div>
+      <button id="addField">Add field</button>
+      <div class="hint">The serial number and QR code are added automatically.</div>
+    </section>
+    <section>
+      <h2>3 · Text on the certificate</h2>
+      <div class="lines" id="lines"></div>
+      <button id="addLine">Add text line</button>
+      <div id="editor" hidden>
+        <label for="lText">Text (click a chip to insert a field)</label>
+        <input id="lText">
+        <div class="chips" id="chips"></div>
+        <div class="grid four">
+          <div><label for="lSize">Size</label><input type="number" id="lSize" min="6" step="0.5"></div>
+          <div><label for="lAlign">Align</label><select id="lAlign"><option>left</option><option>center</option><option>right</option></select></div>
+          <div><label for="lColor">Colour</label><input type="color" id="lColor"></div>
+          <div><label for="lMax">Max width</label><input type="number" id="lMax" min="0" placeholder="none"></div>
+        </div>
+        <div class="grid four">
+          <div><label for="lX">X</label><input type="number" id="lX" step="0.5"></div>
+          <div><label for="lY">Y</label><input type="number" id="lY" step="0.5"></div>
+          <div></div>
+          <div><label>&nbsp;</label><button id="delLine" class="x">Delete line</button></div>
+        </div>
+        <div class="hint">Long text shrinks to fit the max width. Positions are in points (72 per inch).</div>
+      </div>
+    </section>
+    <section>
+      <h2>4 · QR code</h2>
+      <div class="grid four">
+        <div><label for="qX">X</label><input type="number" id="qX"></div>
+        <div><label for="qY">Y</label><input type="number" id="qY"></div>
+        <div><label for="qSize">Size</label><input type="number" id="qSize" min="60"></div>
+      </div>
+      <div class="hint">Keep the size at 70 or more so phones can read a printed certificate.</div>
+    </section>
+    <section>
+      <h2>5 · Save</h2>
+      <button class="primary" id="export">Download template.json</button>
+      <div class="msg" id="msg"></div>
+    </section>
+  </div>
+  <section class="stick">
+    <canvas id="stage"></canvas>
+    <div class="hint">Drag any text or the QR square to move it.</div>
+  </section>
+</div>
+
+<script src="../vendor/qrcode.js"></script>
+<script src="../lib/render.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const bg = new Image();
+let bgReady = false, sel = -1, drag = null;
+let T = {
+  page: { w: 842, h: 595 }, background: "background.jpg", locale: "en-GB",
+  fields: [{ key: "name", label: "Name", type: "text", required: true, sample: "Alex Example" },
+           { key: "date", label: "Date", type: "date", required: true, sample: new Date().toISOString().slice(0, 10) }],
+  lines: [{ text: "{name}", x: 421, y: 290, size: 30, align: "center", color: "#1c1917", maxWidth: 640 },
+          { text: "{date}", x: 421, y: 380, size: 13, align: "center", color: "#44403c" },
+          { text: "No. {serial}", x: 760, y: 540, size: 11, align: "right", color: "#44403c" }],
+  qr: { x: 70, y: 440, size: 84 }
+};
+const sampleQr = CertRender.qrCanvas("https://example.org/#011226.20261214." + "A".repeat(86));
+const values = () => CertRender.format(T, Object.fromEntries(T.fields.map(f => [f.key, f.sample || `[${f.label}]`])), "011226");
+const slug = (label, i) => { const s = label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").replace(/^[0-9]/, "f$&").slice(0, 28) || "field";
+  let k = s, n = 2; while (T.fields.some((f, j) => j !== i && f.key === k)) k = s + "_" + n++; return k; };
+const K = () => $("stage").width / T.page.w;
+
+function render() {
+  const c = $("stage"), g = c.getContext("2d"), k = K();
+  g.clearRect(0, 0, c.width, c.height);
+  if (bgReady) g.drawImage(bg, 0, 0, c.width, c.height); else { g.fillStyle = "#f5f5f4"; g.fillRect(0, 0, c.width, c.height); }
+  CertRender.draw(g, k, T, values());
+  g.imageSmoothingEnabled = false; g.drawImage(sampleQr, T.qr.x * k, T.qr.y * k, T.qr.size * k, T.qr.size * k); g.imageSmoothingEnabled = true;
+  if (sel >= 0 && T.lines[sel]) {
+    const L = CertRender.layout(g, k, T, T.lines[sel], values());
+    g.setLineDash([6, 4]); g.strokeStyle = "#2563eb"; g.lineWidth = 2; g.strokeRect(L.x - 6, L.y - L.h - 2, L.w + 12, L.h * 1.45); g.setLineDash([]);
+  }
+}
+function sizeStage() { const c = $("stage"); c.width = 1684; c.height = Math.round(1684 * T.page.h / T.page.w); }
+
+function drawFields() {
+  const box = $("fields"); box.textContent = "";
+  T.fields.forEach((f, i) => {
+    const row = document.createElement("div"); row.className = "grid frow";
+    const label = Object.assign(document.createElement("input"), { value: f.label, ariaLabel: "Field label" });
+    const type = document.createElement("select"); type.ariaLabel = "Field type";
+    ["text", "number", "date"].forEach(t => type.add(new Option(t, t, false, f.type === t)));
+    const sample = Object.assign(document.createElement("input"), { value: f.sample || "", ariaLabel: "Sample value", type: f.type === "date" ? "date" : "text" });
+    const req = Object.assign(document.createElement("input"), { type: "checkbox", checked: !!f.required, ariaLabel: "Required" });
+    const del = Object.assign(document.createElement("button"), { textContent: "✕", className: "x", ariaLabel: "Remove field" });
+    label.addEventListener("change", () => {
+      const old = f.key; f.label = label.value.trim() || "Field"; f.key = slug(f.label, i);
+      T.lines.forEach(l => l.text = l.text.split(`{${old}}`).join(`{${f.key}}`)); drawAll();
+    });
+    type.addEventListener("change", () => { f.type = type.value; f.sample = ""; drawAll(); });
+    sample.addEventListener("input", () => { f.sample = sample.value; render(); });
+    req.addEventListener("change", () => { f.required = req.checked; });
+    del.addEventListener("click", () => { T.fields.splice(i, 1); drawAll(); });
+    row.append(label, type, sample, req, del); box.append(row);
+  });
+}
+function drawLines() {
+  const box = $("lines"); box.textContent = "";
+  T.lines.forEach((l, i) => {
+    const b = document.createElement("button"); b.textContent = l.text || "(empty)"; if (i === sel) b.className = "sel";
+    b.addEventListener("click", () => { sel = i; drawAll(); }); box.append(b);
+  });
+  const l = T.lines[sel]; $("editor").hidden = !l;
+  if (!l) return;
+  $("lText").value = l.text; $("lSize").value = l.size; $("lAlign").value = l.align || "left"; $("lColor").value = l.color || "#000000";
+  $("lMax").value = l.maxWidth || ""; $("lX").value = l.x; $("lY").value = l.y;
+  const chips = $("chips"); chips.textContent = "";
+  [...T.fields.map(f => f.key), "serial"].forEach(k => {
+    const b = document.createElement("button"); b.textContent = `{${k}}`;
+    b.addEventListener("click", () => { l.text += `{${k}}`; drawAll(); }); chips.append(b);
+  });
+}
+function drawQr() { $("qX").value = T.qr.x; $("qY").value = T.qr.y; $("qSize").value = T.qr.size; }
+function drawAll() { drawFields(); drawLines(); drawQr(); render(); }
+
+$("addField").addEventListener("click", () => { T.fields.push({ key: slug("New field", -1), label: "New field", type: "text", required: false, sample: "" }); drawAll(); });
+$("addLine").addEventListener("click", () => { T.lines.push({ text: "New text", x: Math.round(T.page.w / 2), y: Math.round(T.page.h / 2), size: 16, align: "center", color: "#1c1917" }); sel = T.lines.length - 1; drawAll(); });
+$("delLine").addEventListener("click", () => { T.lines.splice(sel, 1); sel = -1; drawAll(); });
+const edit = (id, fn) => $(id).addEventListener("input", () => { const l = T.lines[sel]; if (!l) return; fn(l, $(id).value); render(); if (id === "lText") [...$("lines").children][sel].textContent = l.text || "(empty)"; });
+edit("lText", (l, v) => l.text = v); edit("lSize", (l, v) => l.size = Math.max(6, +v || 6)); edit("lAlign", (l, v) => l.align = v);
+edit("lColor", (l, v) => l.color = v); edit("lMax", (l, v) => { if (+v > 0) l.maxWidth = +v; else delete l.maxWidth; });
+edit("lX", (l, v) => l.x = +v || 0); edit("lY", (l, v) => l.y = +v || 0);
+[["qX", "x"], ["qY", "y"], ["qSize", "size"]].forEach(([id, p]) => $(id).addEventListener("input", () => { T.qr[p] = Math.max(p === "size" ? 60 : 0, +$(id).value || 0); render(); }));
+$("weight").addEventListener("change", () => { if (T.font) T.font.weight = +$("weight").value; render(); });
+$("locale").addEventListener("change", () => { T.locale = $("locale").value.trim() || "en-GB"; try { render(); } catch (e) { T.locale = "en-GB"; $("locale").value = "en-GB"; render(); } });
+
+$("bgFile").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  bg.onload = () => {
+    const land = bg.naturalWidth >= bg.naturalHeight, r = bg.naturalHeight / bg.naturalWidth;
+    const old = { ...T.page };
+    T.page = land ? { w: 842, h: Math.round(842 * r) } : { w: Math.round(842 / r), h: 842 };
+    if (old.w !== T.page.w || old.h !== T.page.h) { const sx = T.page.w / old.w, sy = T.page.h / old.h;
+      T.lines.forEach(l => { l.x = Math.round(l.x * sx); l.y = Math.round(l.y * sy); }); T.qr.x = Math.round(T.qr.x * sx); T.qr.y = Math.min(Math.round(T.qr.y * sy), T.page.h - T.qr.size); }
+    T.background = "background." + (f.type === "image/png" ? "png" : "jpg");
+    bgReady = true; sizeStage(); drawAll();
+    $("msg").textContent = `Save your image in the template folder as ${T.background}.`;
+  };
+  bg.src = URL.createObjectURL(f);
+});
+$("fontFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  await CertRender.loadFont(await f.arrayBuffer());
+  T.font = { file: "font." + f.name.split(".").pop().toLowerCase(), weight: +$("weight").value }; render();
+  $("msg").textContent = `Save your font in the template folder as ${T.font.file}.`;
+});
+$("importFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const t = JSON.parse(await f.text());
+    if (!t.page || !Array.isArray(t.fields) || !Array.isArray(t.lines) || !t.qr) throw 0;
+    T = t; sel = -1; $("locale").value = T.locale || "en-GB"; if (T.font) $("weight").value = T.font.weight || 600;
+    sizeStage(); drawAll(); $("msg").textContent = "Template loaded. Choose its background image above to see it.";
+  } catch (err) { $("msg").textContent = "That file is not a certificate template."; }
+});
+$("export").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(T, null, 2) + "\n"], { type: "application/json" }));
+  a.download = "template.json"; a.click();
+  $("msg").textContent = `Downloaded. Put template.json, ${T.background}${T.font ? " and " + T.font.file : ""} in the site's template folder.`;
+});
+
+/* dragging */
+const stage = $("stage");
+const at = e => { const r = stage.getBoundingClientRect(), s = stage.width / r.width; return { x: (e.clientX - r.left) * s, y: (e.clientY - r.top) * s }; };
+stage.addEventListener("pointerdown", e => {
+  const p = at(e), k = K(), g = stage.getContext("2d"), q = T.qr;
+  drag = null;
+  for (let i = T.lines.length - 1; i >= 0; i--) {
+    const L = CertRender.layout(g, k, T, T.lines[i], values());
+    if (p.x >= L.x - 8 && p.x <= L.x + L.w + 8 && p.y >= L.y - L.h - 4 && p.y <= L.y + L.h * 0.45) { sel = i; drag = { o: T.lines[i], dx: p.x / k - T.lines[i].x, dy: p.y / k - T.lines[i].y }; break; }
+  }
+  if (!drag && p.x >= q.x * k && p.x <= (q.x + q.size) * k && p.y >= q.y * k && p.y <= (q.y + q.size) * k) { sel = -1; drag = { o: q, dx: p.x / k - q.x, dy: p.y / k - q.y }; }
+  if (!drag) sel = -1;
+  if (drag) stage.setPointerCapture(e.pointerId); else drawLines();
+  render();
+});
+stage.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const p = at(e), k = K();
+  drag.o.x = Math.round((p.x / k - drag.dx) * 2) / 2; drag.o.y = Math.round((p.y / k - drag.dy) * 2) / 2;
+  if (drag.o === T.qr) drawQr(); else { $("lX").value = drag.o.x; $("lY").value = drag.o.y; }
+  render();
+});
+const drop = () => { if (drag) { drag = null; drawLines(); render(); } };
+stage.addEventListener("pointerup", drop); stage.addEventListener("pointercancel", drop);
+
+sizeStage(); drawAll();
+</script>
+</body>
+</html>

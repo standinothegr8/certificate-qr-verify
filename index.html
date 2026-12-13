@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Certificate check</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#f4f4f5;color:#18181b;margin:0;padding:24px;display:flex;justify-content:center}
+  main{max-width:440px;width:100%}
+  h1{font-size:18px;margin:8px 0 16px;text-align:center}
+  #box{background:#fff;border-radius:14px;padding:28px 22px;text-align:center;border-top:8px solid #a1a1aa;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  #box.ok{border-color:#15803d} #box.bad{border-color:#b91c1c} #box.warn{border-color:#b45309}
+  #icon{font-size:52px;line-height:1}
+  #title{font-size:22px;font-weight:700;margin:10px 0 4px}
+  #sub{color:#52525b;font-size:15px;line-height:1.6}
+  dl{margin:18px 0 0;text-align:left;border-top:1px solid #e4e4e7;padding-top:14px;display:none}
+  dt{font-size:12px;color:#71717a} dd{margin:0 0 10px;font-size:18px;font-weight:600}
+  p.note{font-size:13px;color:#71717a;line-height:1.6;margin-top:18px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="org"></h1>
+  <div id="box">
+    <div id="icon">…</div>
+    <div id="title">Checking</div>
+    <div id="sub"></div>
+    <dl id="info">
+      <dt>Certificate no.</dt><dd id="no"></dd>
+      <dt>Certificate date</dt><dd id="date"></dd>
+    </dl>
+  </div>
+  <p class="note">The number printed on the certificate must match the one shown here.</p>
+</main>
+<script src="config.js"></script>
+<script>
+const CFG = window.CERT_CONFIG || {};
+const $ = id => document.getElementById(id);
+const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+const org = CFG.orgName || "this organisation";
+$("org").textContent = (CFG.orgName ? CFG.orgName + " · " : "") + "Certificate check";
+
+function show(cls, icon, title, sub, no, date) {
+  $("box").className = cls; $("icon").textContent = icon; $("title").textContent = title; $("sub").textContent = sub;
+  if (no) { $("no").textContent = no; $("date").textContent = date; $("info").style.display = "block"; }
+}
+
+async function check() {
+  const t = location.hash.slice(1);
+  if (!t) {
+    // No certificate code in the address: show the staff page here, keeping this address.
+    document.title = (CFG.orgName ? CFG.orgName + " · " : "") + "Certificates";
+    document.body.style.cssText = "margin:0;padding:0;display:block;overflow:hidden";
+    document.body.innerHTML = '<iframe src="issue/" title="Certificates" style="border:0;width:100vw;height:100vh;display:block"></iframe>';
+    return;
+  }
+  if (!CFG.publicKey) return show("warn", "!", "Not set up", "This site has no public key yet. Add it to config.js.");
+  const bad = () => show("bad", "✕", "Not valid", `This QR code was not issued by ${org}.`);
+  const m = t.match(/^([A-Za-z0-9-]{1,24})\.(\d{4})(\d{2})(\d{2})\.([A-Za-z0-9_-]{86})$/);
+  if (!m) return bad();
+  const [, no, y, mo, d, sig] = m;
+  try {
+    const key = await crypto.subtle.importKey("spki", unb64(CFG.publicKey), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, unb64(sig), new TextEncoder().encode(`CERT1|${no}|${y}${mo}${d}`));
+    if (!ok) return bad();
+  } catch (e) {
+    return show("warn", "!", "Could not check", "The check could not run in this browser. Try a current version of Chrome, Safari or Firefox.");
+  }
+  const date = `${y}-${mo}-${d}`;
+  if (CFG.backend) {
+    try {
+      const stop = new AbortController(); setTimeout(() => stop.abort(), 9000);
+      const s = await (await fetch(CFG.backend + "?serial=" + encodeURIComponent(no), { signal: stop.signal })).json();
+      if (s.ok && s.revoked) return show("bad", "✕", "Revoked", `${org} has cancelled this certificate.`, no, date);
+      if (s.ok && s.found === false) return show("bad", "✕", "Not in the register", `Do not accept this certificate without contacting ${org}.`, no, date);
+    } catch (e) { /* register unreachable: the signature result still stands */ }
+  }
+  show("ok", "✓", "Valid", `Issued by ${org}.`, no, date);
+}
+check(); addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>
