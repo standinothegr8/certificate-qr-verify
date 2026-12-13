@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Certificate check</title>
-<script src="lib/lang.js"></script>
+<script src="lib/lang.js?v=20261214b"></script>
 <style>
   html[lang=my] [data-l=en],html:not([lang=my]) [data-l=my]{display:none!important}
   html[lang=my] body{line-height:1.8}
@@ -34,7 +34,7 @@
   html[lang=my] #title{letter-spacing:0;font-size:24px}
   main .langbtn{border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);font-family:inherit}
 </style>
-<link rel="stylesheet" href="lib/theme.css">
+<link rel="stylesheet" href="lib/theme.css?v=20261214b">
 </head>
 <body>
 <main>
@@ -51,7 +51,7 @@
   <p class="note"><span data-l="en">The number printed on the certificate must match the one shown here.</span><span data-l="my">ဂုဏ်ပြုမှတ်တမ်းလွှာပေါ်တွင် ရိုက်နှိပ်ထားသော အမှတ်သည် ဤနေရာတွင် ပြထားသော အမှတ်နှင့် တူညီရပါမည်။</span></p>
   <div data-langslot></div>
 </main>
-<script src="config.js"></script>
+<script src="config.js?v=20261214b"></script>
 <script>
 const CFG = window.CERT_CONFIG || {};
 const $ = id => document.getElementById(id);
@@ -71,7 +71,7 @@ async function check() {
     // No certificate code in the address: show the staff page here, keeping this address.
     document.title = (CFG.orgName ? CFG.orgName + " · " : "") + "Certificates";
     document.body.style.cssText = "margin:0;padding:0;display:block;overflow:hidden";
-    document.body.innerHTML = '<iframe src="issue/" title="Certificates" style="border:0;width:100vw;height:100vh;display:block"></iframe>';
+    document.body.innerHTML = '<iframe src="issue/?v=20261214b" title="Certificates" style="border:0;width:100vw;height:100vh;display:block"></iframe>';
     return;
   }
   if (t === "demo") return show("warn", "!", L("Demo certificate", "စမ်းသုံး ဂုဏ်ပြုမှတ်တမ်းလွှာ"), L("This QR code comes from the demo. It is a sample, not a real certificate.", "ဤ QR ကုဒ်သည် စမ်းသုံးမုဒ်မှ ထုတ်ထားခြင်းဖြစ်သည်။ နမူနာသာဖြစ်ပြီး ဂုဏ်ပြုမှတ်တမ်းလွှာအစစ် မဟုတ်ပါ။"));

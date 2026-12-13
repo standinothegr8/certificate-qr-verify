@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Certificates</title>
-<script src="../lib/lang.js"></script>
+<script src="../lib/lang.js?v=20261214b"></script>
 <style>
   html[lang=my] [data-l=en],html:not([lang=my]) [data-l=my]{display:none!important}
   html[lang=my] body{line-height:1.8}
@@ -78,7 +78,7 @@
   @keyframes fadeaway{to{opacity:0}}
   #app section{position:relative}
 </style>
-<link rel="stylesheet" href="../lib/theme.css">
+<link rel="stylesheet" href="../lib/theme.css?v=20261214b">
 </head>
 <body>
 <header>
@@ -158,10 +158,10 @@
   <section><canvas id="preview" aria-label="Certificate preview"></canvas><div class="seal" id="appSeal" aria-hidden="true"><svg viewBox="0 0 120 120" role="img" aria-label="Seal"><defs><path id="ring2" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 4"/><text font-family="Bricolage,sans-serif" font-size="11.5" font-weight="700" fill="currentColor" letter-spacing="2.2"><textPath href="#ring2">GENUINE • VERIFIED • GENUINE • VERIFIED • </textPath></text><circle cx="60" cy="60" r="27" fill="currentColor"/><path d="M47 61l9 9 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></section>
 </div>
 
-<script src="../config.js"></script>
-<script src="../vendor/pdf-lib.min.js"></script>
-<script src="../vendor/qrcode.js"></script>
-<script src="../lib/render.js"></script>
+<script src="../config.js?v=20261214b"></script>
+<script src="../vendor/pdf-lib.min.js?v=20261214b"></script>
+<script src="../vendor/qrcode.js?v=20261214b"></script>
+<script src="../lib/render.js?v=20261214b"></script>
 <script>
 const CFG = window.CERT_CONFIG || {}, TDIR = "../template/";
 const $ = id => document.getElementById(id);
@@ -199,7 +199,7 @@ async function start() {
   bg.src = TDIR + T.background;
   if (T.font && T.font.file) await CertRender.loadFont(`url(${TDIR}${T.font.file})`);
   render();
-  CertRender.ready().then(render);
+  (CertRender.ready ? CertRender.ready() : Promise.resolve()).then(render);
   if (!CFG.backend) {
     $("login").classList.add("demo"); $("hero").hidden = false; heroSetup();
   }

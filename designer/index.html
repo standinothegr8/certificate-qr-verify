@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Certificate template designer</title>
-<script src="../lib/lang.js"></script>
+<script src="../lib/lang.js?v=20261214b"></script>
 <style>
   html[lang=my] [data-l=en],html:not([lang=my]) [data-l=my]{display:none!important}
   html[lang=my] body{line-height:1.8}
@@ -41,7 +41,7 @@
   code{background:#f5f5f4;border-radius:4px;padding:0 4px}
   @media(min-width:901px){.stick{position:sticky;top:12px}}
 </style>
-<link rel="stylesheet" href="../lib/theme.css">
+<link rel="stylesheet" href="../lib/theme.css?v=20261214b">
 <style>
   .how{border:1.5px solid var(--ink);border-radius:16px}
   .lines button{border-radius:10px}
@@ -149,8 +149,8 @@
   </section>
 </div>
 
-<script src="../vendor/qrcode.js"></script>
-<script src="../lib/render.js"></script>
+<script src="../vendor/qrcode.js?v=20261214b"></script>
+<script src="../lib/render.js?v=20261214b"></script>
 <script>
 const $ = id => document.getElementById(id);
 const bg = new Image();
@@ -297,7 +297,7 @@ stage.addEventListener("pointerup", drop); stage.addEventListener("pointercancel
 
 document.addEventListener("langchange", drawAll);
 sizeStage(); drawAll();
-CertRender.ready().then(render);
+(CertRender.ready ? CertRender.ready() : Promise.resolve()).then(render);
 </script>
 </body>
 </html>
