@@ -107,11 +107,13 @@ async function start() {
   if (T.font && T.font.file) await CertRender.loadFont(`url(${TDIR}${T.font.file})`);
   render();
   if (!CFG.backend) {
-    say("loginMsg", L("This site is not connected to a register yet, so it runs as a demo. Add the web app URL to config.js to issue real certificates.", "ဤဝက်ဘ်ဆိုက်ကို မှတ်တမ်းစာရင်းနှင့် မချိတ်ဆက်ရသေးသဖြင့် စမ်းသုံးမုဒ်ဖြင့်သာ အလုပ်လုပ်ပါသည်။ ဂုဏ်ပြုမှတ်တမ်းလွှာအစစ်များ ထုတ်ပေးရန် config.js တွင် web app URL ကို ထည့်ပါ။"), "warn");
+    demoNotice();
     $("demo").hidden = false;
   }
 }
 let demoMode = false, demoCount = 0;
+function demoNotice() { say("loginMsg", L("This site is not connected to a register yet, so it runs as a demo. Add the web app URL to config.js to issue real certificates.", "ဤဝက်ဘ်ဆိုက်ကို မှတ်တမ်းစာရင်းနှင့် မချိတ်ဆက်ရသေးသဖြင့် စမ်းသုံးမုဒ်ဖြင့်သာ အလုပ်လုပ်ပါသည်။ ဂုဏ်ပြုမှတ်တမ်းလွှာအစစ်များ ထုတ်ပေးရန် config.js တွင် web app URL ကို ထည့်ပါ။"), "warn"); }
+document.addEventListener("langchange", () => { if (!CFG.backend && !$("login").hidden) demoNotice(); });
 $("demo").addEventListener("click", () => {
   demoMode = true; $("whoName").textContent = L("Demo", "စမ်းသုံး"); $("who").hidden = false;
   $("login").hidden = true; $("app").hidden = false; render();
