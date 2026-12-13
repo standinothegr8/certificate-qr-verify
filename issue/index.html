@@ -34,7 +34,7 @@
 </head>
 <body>
 <header>
-  <h1 id="heading"><span data-l="en"><span class="org"></span>Certificates</span><span data-l="my"><span class="org"></span>လက်မှတ်များ</span></h1>
+  <h1 id="heading"><span data-l="en"><span class="org"></span>Certificates</span><span data-l="my"><span class="org"></span>ဂုဏ်ပြုမှတ်တမ်းလွှာများ</span></h1>
   <a class="navlink" href="../guide/" target="_top"><span data-l="en">Setup guide</span><span data-l="my">လမ်းညွှန်</span></a>
   <a class="navlink" href="../designer/" target="_top"><span data-l="en">Template designer</span><span data-l="my">ပုံစံ ဒီဇိုင်းဆွဲရန်</span></a>
   <div id="who" hidden><span id="whoName"></span><button id="signout"><span data-l="en">Sign out</span><span data-l="my">ထွက်ရန်</span></button></div>
@@ -52,13 +52,13 @@
   <section>
     <div id="form">
       <div id="fields"></div>
-      <button class="primary" id="issue"><span data-l="en">Issue certificate</span><span data-l="my">လက်မှတ် ထုတ်ပေးရန်</span></button>
-      <div class="hint"><span data-l="en">The serial number and QR code are added when you issue. Check the preview first: an issued certificate is recorded in the register.</span><span data-l="my">ထုတ်ပေးသည့်အခါ အမှတ်စဉ်နှင့် QR ကုဒ်ကို အလိုအလျောက် ထည့်ပေးပါသည်။ အရင်ဆုံး အစမ်းကြည့်ရှုမှုကို စစ်ဆေးပါ။ ထုတ်ပေးပြီးသော လက်မှတ်ကို မှတ်ပုံတင်စာရင်းတွင် မှတ်တမ်းတင်ပါသည်။</span></div>
+      <button class="primary" id="issue"><span data-l="en">Issue certificate</span><span data-l="my">ဂုဏ်ပြုမှတ်တမ်းလွှာ ထုတ်ပေးရန်</span></button>
+      <div class="hint"><span data-l="en">The serial number and QR code are added when you issue. Check the preview first: an issued certificate is recorded in the register.</span><span data-l="my">ထုတ်ပေးသည့်အခါ အမှတ်စဉ်နှင့် QR ကုဒ်ကို အလိုအလျောက် ထည့်ပေးပါသည်။ အရင်ဆုံး အစမ်းကြည့်ရှုမှုကို စစ်ဆေးပါ။ ထုတ်ပေးပြီးသော ဂုဏ်ပြုမှတ်တမ်းလွှာကို မှတ်တမ်းစာရင်းတွင် စာရင်းသွင်းပါသည်။</span></div>
     </div>
     <div id="result" hidden>
-      <div class="done"><span data-l="en">Issued · certificate no.</span><span data-l="my">ထုတ်ပေးပြီး · လက်မှတ်အမှတ်</span><br><b id="serialOut"></b></div>
+      <div class="done"><span data-l="en">Issued · certificate no.</span><span data-l="my">ထုတ်ပေးပြီး · မှတ်တမ်းလွှာအမှတ်</span><br><b id="serialOut"></b></div>
       <button class="primary" id="download" style="margin-top:0"><span data-l="en">Download PDF</span><span data-l="my">PDF ဒေါင်းလုဒ်လုပ်ရန်</span></button>
-      <button id="again" style="width:100%;margin-top:10px"><span data-l="en">New certificate</span><span data-l="my">လက်မှတ်အသစ်</span></button>
+      <button id="again" style="width:100%;margin-top:10px"><span data-l="en">New certificate</span><span data-l="my">ဂုဏ်ပြုမှတ်တမ်းလွှာအသစ်</span></button>
     </div>
     <div class="msg" id="msg"></div>
   </section>
@@ -107,7 +107,7 @@ async function start() {
   if (T.font && T.font.file) await CertRender.loadFont(`url(${TDIR}${T.font.file})`);
   render();
   if (!CFG.backend) {
-    say("loginMsg", L("This site is not connected to a register yet, so it runs as a demo. Add the web app URL to config.js to issue real certificates.", "ဤဝက်ဘ်ဆိုက်ကို မှတ်ပုံတင်စာရင်းနှင့် မချိတ်ဆက်ရသေးသဖြင့် စမ်းသုံးမုဒ်ဖြင့်သာ အလုပ်လုပ်ပါသည်။ လက်မှတ်အစစ်များ ထုတ်ပေးရန် config.js တွင် web app URL ကို ထည့်ပါ။"), "warn");
+    say("loginMsg", L("This site is not connected to a register yet, so it runs as a demo. Add the web app URL to config.js to issue real certificates.", "ဤဝက်ဘ်ဆိုက်ကို မှတ်တမ်းစာရင်းနှင့် မချိတ်ဆက်ရသေးသဖြင့် စမ်းသုံးမုဒ်ဖြင့်သာ အလုပ်လုပ်ပါသည်။ ဂုဏ်ပြုမှတ်တမ်းလွှာအစစ်များ ထုတ်ပေးရန် config.js တွင် web app URL ကို ထည့်ပါ။"), "warn");
     $("demo").hidden = false;
   }
 }
@@ -132,7 +132,7 @@ async function signIn() {
     if (!r.ok) return say("loginMsg", L(r.error || "Wrong passcode.", "လျှို့ဝှက်ကုဒ် မှားနေပါသည်။"), "bad");
     passcode = p; $("pass").value = ""; $("whoName").textContent = r.staff; $("who").hidden = false;
     $("login").hidden = true; $("app").hidden = false; render();
-  } catch (e) { say("loginMsg", L("Could not reach the register. Check your internet connection and try again.", "မှတ်ပုံတင်စာရင်းသို့ ချိတ်ဆက်၍မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။"), "bad"); }
+  } catch (e) { say("loginMsg", L("Could not reach the register. Check your internet connection and try again.", "မှတ်တမ်းစာရင်းသို့ ချိတ်ဆက်၍မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။"), "bad"); }
   finally { $("signin").disabled = false; }
 }
 $("signin").addEventListener("click", signIn);
@@ -147,10 +147,10 @@ $("issue").addEventListener("click", async () => {
   }
   const dateField = T.fields.find(f => f.type === "date");
   const date = (dateField && v[dateField.key]) || todayIso();
-  $("issue").disabled = true; say("msg", L("Recording in the register…", "မှတ်ပုံတင်စာရင်းတွင် မှတ်တမ်းတင်နေသည်…"));
+  $("issue").disabled = true; say("msg", L("Recording in the register…", "မှတ်တမ်းစာရင်းတွင် စာရင်းသွင်းနေသည်…"));
   try {
     const r = await call({ action: "issue", passcode, date, fields: v });
-    if (!r.ok) return say("msg", r.error || L("Could not issue the certificate.", "လက်မှတ်ကို ထုတ်ပေး၍မရပါ။"), "bad");
+    if (!r.ok) return say("msg", r.error || L("Could not issue the certificate.", "ဂုဏ်ပြုမှတ်တမ်းလွှာကို ထုတ်ပေး၍မရပါ။"), "bad");
     const site = CFG.siteUrl || new URL("../", location.href).href;
     const link = site.replace(/\/+$/, "") + "/#" + r.token;
     issued = { serial: r.serial, link, qr: CertRender.qrCanvas(link) };
@@ -158,7 +158,7 @@ $("issue").addEventListener("click", async () => {
     say("msg", L("Download the PDF, then scan its QR once before handing it over.", "PDF ကို ဒေါင်းလုဒ်လုပ်ပြီး မပေးအပ်မီ QR ကုဒ်ကို တစ်ကြိမ် စကင်ဖတ်၍ စစ်ဆေးပါ။"), "ok");
     render();
   } catch (e) {
-    say("msg", L("No answer from the register. Before trying again, check the Google Sheet: the certificate may already have been recorded.", "မှတ်ပုံတင်စာရင်းမှ အကြောင်းပြန်မှု မရှိပါ။ ထပ်မကြိုးစားမီ Google Sheet ကို စစ်ဆေးပါ။ လက်မှတ်ကို မှတ်တမ်းတင်ပြီး ဖြစ်နိုင်ပါသည်။"), "bad");
+    say("msg", L("No answer from the register. Before trying again, check the Google Sheet: the certificate may already have been recorded.", "မှတ်တမ်းစာရင်းမှ အကြောင်းပြန်မှု မရှိပါ။ ထပ်မကြိုးစားမီ Google Sheet ကို စစ်ဆေးပါ။ ဂုဏ်ပြုမှတ်တမ်းလွှာကို စာရင်းသွင်းပြီး ဖြစ်နိုင်ပါသည်။"), "bad");
   } finally { $("issue").disabled = false; }
 });
 

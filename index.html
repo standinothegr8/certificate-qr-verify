@@ -32,11 +32,11 @@
     <div id="title">…</div>
     <div id="sub"></div>
     <dl id="info">
-      <dt><span data-l="en">Certificate no.</span><span data-l="my">လက်မှတ်အမှတ်</span></dt><dd id="no"></dd>
-      <dt><span data-l="en">Certificate date</span><span data-l="my">လက်မှတ်ရက်စွဲ</span></dt><dd id="date"></dd>
+      <dt><span data-l="en">Certificate no.</span><span data-l="my">မှတ်တမ်းလွှာအမှတ်</span></dt><dd id="no"></dd>
+      <dt><span data-l="en">Certificate date</span><span data-l="my">မှတ်တမ်းလွှာရက်စွဲ</span></dt><dd id="date"></dd>
     </dl>
   </div>
-  <p class="note"><span data-l="en">The number printed on the certificate must match the one shown here.</span><span data-l="my">လက်မှတ်ပေါ်တွင် ရိုက်နှိပ်ထားသော အမှတ်သည် ဤနေရာတွင် ပြထားသော အမှတ်နှင့် တူညီရပါမည်။</span></p>
+  <p class="note"><span data-l="en">The number printed on the certificate must match the one shown here.</span><span data-l="my">ဂုဏ်ပြုမှတ်တမ်းလွှာပေါ်တွင် ရိုက်နှိပ်ထားသော အမှတ်သည် ဤနေရာတွင် ပြထားသော အမှတ်နှင့် တူညီရပါမည်။</span></p>
   <div data-langslot></div>
 </main>
 <script src="config.js"></script>
@@ -45,7 +45,7 @@ const CFG = window.CERT_CONFIG || {};
 const $ = id => document.getElementById(id);
 const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
 let org = "";
-function heading() { org = CFG.orgName || L("this organisation", "ဤအဖွဲ့အစည်း"); $("org").textContent = (CFG.orgName ? CFG.orgName + " · " : "") + L("Certificate check", "လက်မှတ် စစ်ဆေးခြင်း"); }
+function heading() { org = CFG.orgName || L("this organisation", "ဤအဖွဲ့အစည်း"); $("org").textContent = (CFG.orgName ? CFG.orgName + " · " : "") + L("Certificate check", "ဂုဏ်ပြုမှတ်တမ်းလွှာ စစ်ဆေးခြင်း"); }
 
 function show(cls, icon, title, sub, no, date) {
   $("box").className = cls; $("icon").textContent = icon; $("title").textContent = title; $("sub").textContent = sub;
@@ -62,7 +62,7 @@ async function check() {
     document.body.innerHTML = '<iframe src="issue/" title="Certificates" style="border:0;width:100vw;height:100vh;display:block"></iframe>';
     return;
   }
-  if (t === "demo") return show("warn", "!", L("Demo certificate", "စမ်းသုံး လက်မှတ်"), L("This QR code comes from the demo. It is a sample, not a real certificate.", "ဤ QR ကုဒ်သည် စမ်းသုံးမုဒ်မှ ထုတ်ထားခြင်းဖြစ်သည်။ နမူနာသာဖြစ်ပြီး လက်မှတ်အစစ် မဟုတ်ပါ။"));
+  if (t === "demo") return show("warn", "!", L("Demo certificate", "စမ်းသုံး ဂုဏ်ပြုမှတ်တမ်းလွှာ"), L("This QR code comes from the demo. It is a sample, not a real certificate.", "ဤ QR ကုဒ်သည် စမ်းသုံးမုဒ်မှ ထုတ်ထားခြင်းဖြစ်သည်။ နမူနာသာဖြစ်ပြီး ဂုဏ်ပြုမှတ်တမ်းလွှာအစစ် မဟုတ်ပါ။"));
   if (!CFG.publicKey) return show("warn", "!", L("Not set up", "မတပ်ဆင်ရသေးပါ"), L("This site has no public key yet. Add it to config.js.", "ဤဝက်ဘ်ဆိုက်တွင် public key မရှိသေးပါ။ config.js တွင် ထည့်ပါ။"));
   const bad = () => show("bad", "✕", L("Not valid", "မမှန်ကန်ပါ"), L(`This QR code was not issued by ${org}.`, `ဤ QR ကုဒ်ကို ${org} က ထုတ်ပေးထားခြင်း မဟုတ်ပါ။`));
   const m = t.match(/^([A-Za-z0-9-]{1,24})\.(\d{4})(\d{2})(\d{2})\.([A-Za-z0-9_-]{86})$/);
@@ -80,8 +80,8 @@ async function check() {
     try {
       const stop = new AbortController(); setTimeout(() => stop.abort(), 9000);
       const s = await (await fetch(CFG.backend + "?serial=" + encodeURIComponent(no), { signal: stop.signal })).json();
-      if (s.ok && s.revoked) return show("bad", "✕", L("Revoked", "ပယ်ဖျက်ပြီး"), L(`${org} has cancelled this certificate.`, `${org} က ဤလက်မှတ်ကို ပယ်ဖျက်ထားပါသည်။`), no, date);
-      if (s.ok && s.found === false) return show("bad", "✕", L("Not in the register", "မှတ်ပုံတင်စာရင်းတွင် မတွေ့ပါ"), L(`Do not accept this certificate without contacting ${org}.`, `${org} သို့ ဆက်သွယ်မေးမြန်းခြင်းမပြုဘဲ ဤလက်မှတ်ကို လက်မခံပါနှင့်။`), no, date);
+      if (s.ok && s.revoked) return show("bad", "✕", L("Revoked", "ပယ်ဖျက်ပြီး"), L(`${org} has cancelled this certificate.`, `${org} က ဤဂုဏ်ပြုမှတ်တမ်းလွှာကို ပယ်ဖျက်ထားပါသည်။`), no, date);
+      if (s.ok && s.found === false) return show("bad", "✕", L("Not in the register", "မှတ်တမ်းစာရင်းတွင် မတွေ့ပါ"), L(`Do not accept this certificate without contacting ${org}.`, `${org} သို့ ဆက်သွယ်မေးမြန်းခြင်းမပြုဘဲ ဤဂုဏ်ပြုမှတ်တမ်းလွှာကို လက်မခံပါနှင့်။`), no, date);
     } catch (e) { /* register unreachable: the signature result still stands */ }
   }
   show("ok", "✓", L("Valid", "မှန်ကန်ပါသည်"), L(`Issued by ${org}.`, `${org} က ထုတ်ပေးထားပါသည်။`), no, date);

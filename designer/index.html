@@ -44,9 +44,9 @@
 </head>
 <body>
 <header>
-  <a class="navlink" href="../"><span data-l="en">← Back to certificates</span><span data-l="my">← လက်မှတ်များသို့</span></a>
+  <a class="navlink" href="../"><span data-l="en">← Back to certificates</span><span data-l="my">← ဂုဏ်ပြုမှတ်တမ်းလွှာများသို့</span></a>
   <a class="navlink" href="../guide/" style="margin-right:8px"><span data-l="en">Setup guide</span><span data-l="my">လမ်းညွှန်</span></a>
-  <h1><span data-l="en">Certificate template designer</span><span data-l="my">လက်မှတ်ပုံစံ ဒီဇိုင်းဆွဲရန်</span></h1>
+  <h1><span data-l="en">Certificate template designer</span><span data-l="my">ဂုဏ်ပြုမှတ်တမ်းလွှာပုံစံ ဒီဇိုင်းဆွဲရန်</span></h1>
   <p><span data-l="en">Everything stays in this browser. When the layout looks right, download <code>template.json</code> and put it in the site's <code>template/</code> folder together with your background image.</span><span data-l="my">အရာအားလုံးသည် ဤဘရောက်ဆာထဲတွင်သာ ရှိနေပါသည်။ အပြင်အဆင် အဆင်ပြေပါက <code>template.json</code> ကို ဒေါင်းလုဒ်လုပ်ပြီး နောက်ခံပုံနှင့်အတူ ဝက်ဘ်ဆိုက်၏ <code>template/</code> ဖိုလ်ဒါထဲသို့ ထည့်ပါ။</span></p>
 </header>
 <details class="how" open>
@@ -64,10 +64,10 @@
   </div>
   <div data-l="my">
   <ol>
-    <li><strong>လက်မှတ်အလွတ်ကို ပြင်ဆင်ပါ။</strong> ပြောင်းလဲမည့်စာသားများ (အမည်၊ ရက်စွဲ၊ အမှတ်) မပါဘဲ သင့်ဒီဇိုင်းကို JPEG သို့မဟုတ် PNG အဖြစ် ထုတ်ယူပြီး QR ကုဒ်အတွက် နေရာလွတ် ချန်ထားပါ။</li>
+    <li><strong>ဂုဏ်ပြုမှတ်တမ်းလွှာအလွတ်ကို ပြင်ဆင်ပါ။</strong> ပြောင်းလဲမည့်စာသားများ (အမည်၊ ရက်စွဲ၊ အမှတ်) မပါဘဲ သင့်ဒီဇိုင်းကို JPEG သို့မဟုတ် PNG အဖြစ် ထုတ်ယူပြီး QR ကုဒ်အတွက် နေရာလွတ် ချန်ထားပါ။</li>
     <li><strong>အောက်ပါ “နောက်ခံပုံနှင့် ဖောင့်”</strong> အောက်တွင် ထိုပုံကို ရွေးပါ။</li>
     <li><strong>ဝန်ထမ်းများ ဖြည့်ရမည့်အချက်များကို စာရင်းပြုစုပါ</strong> (ဥပမာ အမည်၊ ရက်စွဲ)။ တစ်ခုစီသည် ဝန်ထမ်းဖောင်ပေါ်တွင် ဖြည့်စရာအကွက်တစ်ခု ဖြစ်လာပါမည်။</li>
-    <li><strong>စာကြောင်းများ ထည့်ပြီး နေရာသို့ ဆွဲရွှေ့ပါ။</strong> အကွက်တစ်ခုထည့်ရန် <code>{name}</code> ကဲ့သို့ ခလုတ်ကို နှိပ်ပါ။ <code>{serial}</code> သည် လက်မှတ်အမှတ် ဖြစ်သည်။</li>
+    <li><strong>စာကြောင်းများ ထည့်ပြီး နေရာသို့ ဆွဲရွှေ့ပါ။</strong> အကွက်တစ်ခုထည့်ရန် <code>{name}</code> ကဲ့သို့ ခလုတ်ကို နှိပ်ပါ။ <code>{serial}</code> သည် မှတ်တမ်းလွှာအမှတ် ဖြစ်သည်။</li>
     <li><strong>QR အကွက်ကို</strong> ၎င်း၏နေရာသို့ ဆွဲရွှေ့ပါ။</li>
     <li><strong>template.json ကို ဒေါင်းလုဒ်လုပ်ပြီး</strong> သင့်ပုံနှင့်အတူ သင့်ကိုယ်ပိုင် ဝက်ဘ်ဆိုက်မိတ္တူ၏ <code>template</code> ဖိုလ်ဒါထဲသို့ ထည့်ပါ။</li>
   </ol>
@@ -78,7 +78,7 @@
   <div>
     <section>
       <h2><span data-l="en">1 · Background and font</span><span data-l="my">၁ · နောက်ခံပုံနှင့် ဖောင့်</span></h2>
-      <label for="bgFile"><span data-l="en">Certificate background (JPEG or PNG, without the text that changes)</span><span data-l="my">လက်မှတ်နောက်ခံပုံ (JPEG သို့မဟုတ် PNG၊ ပြောင်းလဲမည့်စာသားများ မပါဘဲ)</span></label>
+      <label for="bgFile"><span data-l="en">Certificate background (JPEG or PNG, without the text that changes)</span><span data-l="my">ဂုဏ်ပြုမှတ်တမ်းလွှာနောက်ခံပုံ (JPEG သို့မဟုတ် PNG၊ ပြောင်းလဲမည့်စာသားများ မပါဘဲ)</span></label>
       <input type="file" id="bgFile" accept="image/jpeg,image/png">
       <label for="fontFile"><span data-l="en">Font file (optional: .woff2, .ttf or .otf)</span><span data-l="my">ဖောင့်ဖိုင် (မထည့်လည်းရ - .woff2, .ttf သို့မဟုတ် .otf)</span></label>
       <input type="file" id="fontFile" accept=".woff2,.woff,.ttf,.otf">
@@ -97,7 +97,7 @@
       <div class="hint"><span data-l="en">The serial number and QR code are added automatically.</span><span data-l="my">အမှတ်စဉ်နှင့် QR ကုဒ်ကို အလိုအလျောက် ထည့်ပေးပါသည်။</span></div>
     </section>
     <section>
-      <h2><span data-l="en">3 · Text on the certificate</span><span data-l="my">၃ · လက်မှတ်ပေါ်ရှိ စာသား</span></h2>
+      <h2><span data-l="en">3 · Text on the certificate</span><span data-l="my">၃ · ဂုဏ်ပြုမှတ်တမ်းလွှာပေါ်ရှိ စာသား</span></h2>
       <div class="lines" id="lines"></div>
       <button id="addLine"><span data-l="en">Add text line</span><span data-l="my">စာကြောင်းထည့်ရန်</span></button>
       <div id="editor" hidden>
@@ -126,7 +126,7 @@
         <div><label for="qY">Y</label><input type="number" id="qY"></div>
         <div><label for="qSize"><span data-l="en">Size</span><span data-l="my">အရွယ်အစား</span></label><input type="number" id="qSize" min="60"></div>
       </div>
-      <div class="hint"><span data-l="en">Keep the size at 70 or more so phones can read a printed certificate.</span><span data-l="my">ပုံနှိပ်ထားသော လက်မှတ်ကို ဖုန်းဖြင့် ဖတ်နိုင်ရန် အရွယ်အစားကို ၇၀ နှင့်အထက် ထားပါ။</span></div>
+      <div class="hint"><span data-l="en">Keep the size at 70 or more so phones can read a printed certificate.</span><span data-l="my">ပုံနှိပ်ထားသော ဂုဏ်ပြုမှတ်တမ်းလွှာကို ဖုန်းဖြင့် ဖတ်နိုင်ရန် အရွယ်အစားကို ၇၀ နှင့်အထက် ထားပါ။</span></div>
     </section>
     <section>
       <h2><span data-l="en">5 · Save</span><span data-l="my">၅ · သိမ်းဆည်းရန်</span></h2>
@@ -252,7 +252,7 @@ $("importFile").addEventListener("change", async e => {
     if (!t.page || !Array.isArray(t.fields) || !Array.isArray(t.lines) || !t.qr) throw 0;
     T = t; sel = -1; $("locale").value = T.locale || "en-GB"; if (T.font) $("weight").value = T.font.weight || 600;
     sizeStage(); drawAll(); $("msg").textContent = L("Template loaded. Choose its background image above to see it.", "ပုံစံကို ဖွင့်ပြီးပါပြီ။ မြင်နိုင်ရန် အထက်တွင် ၎င်း၏နောက်ခံပုံကို ရွေးပါ။");
-  } catch (err) { $("msg").textContent = L("That file is not a certificate template.", "ထိုဖိုင်သည် လက်မှတ်ပုံစံဖိုင် မဟုတ်ပါ။"); }
+  } catch (err) { $("msg").textContent = L("That file is not a certificate template.", "ထိုဖိုင်သည် ဂုဏ်ပြုမှတ်တမ်းလွှာပုံစံဖိုင် မဟုတ်ပါ။"); }
 });
 $("export").addEventListener("click", () => {
   const a = document.createElement("a");
