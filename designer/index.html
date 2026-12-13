@@ -10,7 +10,8 @@
   *{box-sizing:border-box} [hidden]{display:none!important}
   body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;font-size:14px;line-height:1.5}
   header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 24px}
-  header h1{font-size:18px;margin:0} header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+  header h1{font-size:18px;margin:0}
+  .navlink{float:right;font-size:13px;padding:6px 12px;border:1px solid #d6d3d1;border-radius:6px;color:var(--accent);text-decoration:none;background:#fff} header p{margin:2px 0 0;color:var(--mute);font-size:13px}
   .wrap{display:grid;grid-template-columns:minmax(320px,400px) 1fr;gap:18px;padding:18px 24px;max-width:1400px;margin:auto;align-items:start}
   @media(max-width:900px){.wrap{grid-template-columns:1fr}}
   section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
@@ -35,6 +36,7 @@
 </head>
 <body>
 <header>
+  <a class="navlink" href="../">← Back to certificates</a>
   <h1>Certificate template designer</h1>
   <p>Everything stays in this browser. When the layout looks right, download <code>template.json</code> and put it in the site's <code>template/</code> folder together with your background image.</p>
 </header>
