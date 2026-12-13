@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Certificate template designer</title>
+<script src="../lib/lang.js"></script>
 <style>
+  html[lang=my] [data-l=en],html:not([lang=my]) [data-l=my]{display:none!important}
+  html[lang=my] body{line-height:1.8}
+  .langbtn{cursor:pointer;font-family:inherit}
+  header .langbtn{float:right;margin-right:8px;font-size:13px;padding:6px 12px;border:1px solid #d6d3d1;border-radius:6px;color:var(--accent);background:#fff}
   :root{--ink:#1c1917;--mute:#78716c;--line:#e7e5e4;--bg:#fafaf9;--accent:#1f3a5f;--green:#15803d;--red:#b91c1c}
   *{box-sizing:border-box} [hidden]{display:none!important}
-  body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;font-size:14px;line-height:1.5}
+  body{font-family:system-ui,"Noto Sans Myanmar","Myanmar Text","Pyidaungsu",sans-serif;background:var(--bg);color:var(--ink);margin:0;font-size:14px;line-height:1.5}
   header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 24px}
   header h1{font-size:18px;margin:0}
   .navlink{float:right;font-size:13px;padding:6px 12px;border:1px solid #d6d3d1;border-radius:6px;color:var(--accent);text-decoration:none;background:#fff} header p{margin:2px 0 0;color:var(--mute);font-size:13px}
@@ -39,13 +44,14 @@
 </head>
 <body>
 <header>
-  <a class="navlink" href="../">← Back to certificates</a>
-  <a class="navlink" href="../guide/" style="margin-right:8px">Setup guide</a>
-  <h1>Certificate template designer</h1>
-  <p>Everything stays in this browser. When the layout looks right, download <code>template.json</code> and put it in the site's <code>template/</code> folder together with your background image.</p>
+  <a class="navlink" href="../"><span data-l="en">← Back to certificates</span><span data-l="my">← လက်မှတ်များသို့</span></a>
+  <a class="navlink" href="../guide/" style="margin-right:8px"><span data-l="en">Setup guide</span><span data-l="my">လမ်းညွှန်</span></a>
+  <h1><span data-l="en">Certificate template designer</span><span data-l="my">လက်မှတ်ပုံစံ ဒီဇိုင်းဆွဲရန်</span></h1>
+  <p><span data-l="en">Everything stays in this browser. When the layout looks right, download <code>template.json</code> and put it in the site's <code>template/</code> folder together with your background image.</span><span data-l="my">အရာအားလုံးသည် ဤဘရောက်ဆာထဲတွင်သာ ရှိနေပါသည်။ အပြင်အဆင် အဆင်ပြေပါက <code>template.json</code> ကို ဒေါင်းလုဒ်လုပ်ပြီး နောက်ခံပုံနှင့်အတူ ဝက်ဘ်ဆိုက်၏ <code>template/</code> ဖိုလ်ဒါထဲသို့ ထည့်ပါ။</span></p>
 </header>
 <details class="how" open>
-  <summary>How this works</summary>
+  <summary><span data-l="en">How this works</span><span data-l="my">အသုံးပြုပုံ</span></summary>
+  <div data-l="en">
   <ol>
     <li><strong>Prepare a blank certificate:</strong> export your design as a JPEG or PNG without the text that changes (name, date, number), and leave an empty space for the QR code.</li>
     <li><strong>Choose it below</strong> under “Background and font”.</li>
@@ -55,70 +61,82 @@
     <li><strong>Download template.json</strong> and put it, with your image, in the <code>template</code> folder of your own copy of the site.</li>
   </ol>
   <p>Your image never leaves this browser. This page only produces the layout file; each organisation uses it in its own copy of the site. The <a href="../guide/">setup guide</a> covers the rest.</p>
+  </div>
+  <div data-l="my">
+  <ol>
+    <li><strong>လက်မှတ်အလွတ်ကို ပြင်ဆင်ပါ။</strong> ပြောင်းလဲမည့်စာသားများ (အမည်၊ ရက်စွဲ၊ အမှတ်) မပါဘဲ သင့်ဒီဇိုင်းကို JPEG သို့မဟုတ် PNG အဖြစ် ထုတ်ယူပြီး QR ကုဒ်အတွက် နေရာလွတ် ချန်ထားပါ။</li>
+    <li><strong>အောက်ပါ “နောက်ခံပုံနှင့် ဖောင့်”</strong> အောက်တွင် ထိုပုံကို ရွေးပါ။</li>
+    <li><strong>ဝန်ထမ်းများ ဖြည့်ရမည့်အချက်များကို စာရင်းပြုစုပါ</strong> (ဥပမာ အမည်၊ ရက်စွဲ)။ တစ်ခုစီသည် ဝန်ထမ်းဖောင်ပေါ်တွင် ဖြည့်စရာအကွက်တစ်ခု ဖြစ်လာပါမည်။</li>
+    <li><strong>စာကြောင်းများ ထည့်ပြီး နေရာသို့ ဆွဲရွှေ့ပါ။</strong> အကွက်တစ်ခုထည့်ရန် <code>{name}</code> ကဲ့သို့ ခလုတ်ကို နှိပ်ပါ။ <code>{serial}</code> သည် လက်မှတ်အမှတ် ဖြစ်သည်။</li>
+    <li><strong>QR အကွက်ကို</strong> ၎င်း၏နေရာသို့ ဆွဲရွှေ့ပါ။</li>
+    <li><strong>template.json ကို ဒေါင်းလုဒ်လုပ်ပြီး</strong> သင့်ပုံနှင့်အတူ သင့်ကိုယ်ပိုင် ဝက်ဘ်ဆိုက်မိတ္တူ၏ <code>template</code> ဖိုလ်ဒါထဲသို့ ထည့်ပါ။</li>
+  </ol>
+  <p>သင့်ပုံသည် ဤဘရောက်ဆာမှ မည်သည့်နေရာသို့မျှ မရောက်ပါ။ ဤစာမျက်နှာသည် အပြင်အဆင်ဖိုင်ကိုသာ ထုတ်ပေးပြီး အဖွဲ့အစည်းတစ်ခုစီက ၎င်းတို့၏ ကိုယ်ပိုင်ဝက်ဘ်ဆိုက်မိတ္တူတွင် အသုံးပြုရပါသည်။ ကျန်အဆင့်များကို <a href="../guide/">လမ်းညွှန်</a>တွင် ကြည့်ပါ။</p>
+  </div>
 </details>
 <div class="wrap">
   <div>
     <section>
-      <h2>1 · Background and font</h2>
-      <label for="bgFile">Certificate background (JPEG or PNG, without the text that changes)</label>
+      <h2><span data-l="en">1 · Background and font</span><span data-l="my">၁ · နောက်ခံပုံနှင့် ဖောင့်</span></h2>
+      <label for="bgFile"><span data-l="en">Certificate background (JPEG or PNG, without the text that changes)</span><span data-l="my">လက်မှတ်နောက်ခံပုံ (JPEG သို့မဟုတ် PNG၊ ပြောင်းလဲမည့်စာသားများ မပါဘဲ)</span></label>
       <input type="file" id="bgFile" accept="image/jpeg,image/png">
-      <label for="fontFile">Font file (optional: .woff2, .ttf or .otf)</label>
+      <label for="fontFile"><span data-l="en">Font file (optional: .woff2, .ttf or .otf)</span><span data-l="my">ဖောင့်ဖိုင် (မထည့်လည်းရ - .woff2, .ttf သို့မဟုတ် .otf)</span></label>
       <input type="file" id="fontFile" accept=".woff2,.woff,.ttf,.otf">
       <div class="grid" style="grid-template-columns:1fr 1fr">
-        <div><label for="weight">Font weight</label><select id="weight"><option>400</option><option>500</option><option selected>600</option><option>700</option></select></div>
-        <div><label for="locale">Language for dates and numbers</label><input id="locale" value="en-GB"></div>
+        <div><label for="weight"><span data-l="en">Font weight</span><span data-l="my">ဖောင့်အထူ</span></label><select id="weight"><option>400</option><option>500</option><option selected>600</option><option>700</option></select></div>
+        <div><label for="locale"><span data-l="en">Language for dates and numbers</span><span data-l="my">ရက်စွဲနှင့် ဂဏန်းများအတွက် ဘာသာစကား</span></label><input id="locale" value="en-GB"></div>
       </div>
-      <label for="importFile">Or continue from an existing template.json</label>
+      <label for="importFile"><span data-l="en">Or continue from an existing template.json</span><span data-l="my">သို့မဟုတ် ရှိပြီးသား template.json မှ ဆက်လုပ်ရန်</span></label>
       <input type="file" id="importFile" accept=".json,application/json">
     </section>
     <section>
-      <h2>2 · What staff fill in</h2>
-      <div class="grid frow" style="font-size:12px;color:var(--mute);margin-bottom:0"><span>Label</span><span>Type</span><span>Sample for preview</span><span>Req.</span><span></span></div>
+      <h2><span data-l="en">2 · What staff fill in</span><span data-l="my">၂ · ဝန်ထမ်းများ ဖြည့်ရမည့်အချက်များ</span></h2>
+      <div class="grid frow" style="font-size:12px;color:var(--mute);margin-bottom:0"><span><span data-l="en">Label</span><span data-l="my">ခေါင်းစဉ်</span></span><span><span data-l="en">Type</span><span data-l="my">အမျိုးအစား</span></span><span><span data-l="en">Sample for preview</span><span data-l="my">အစမ်းကြည့်ရန် နမူနာ</span></span><span><span data-l="en">Req.</span><span data-l="my">မဖြစ်မနေ</span></span><span></span></div>
       <div id="fields"></div>
-      <button id="addField">Add field</button>
-      <div class="hint">The serial number and QR code are added automatically.</div>
+      <button id="addField"><span data-l="en">Add field</span><span data-l="my">အကွက်ထည့်ရန်</span></button>
+      <div class="hint"><span data-l="en">The serial number and QR code are added automatically.</span><span data-l="my">အမှတ်စဉ်နှင့် QR ကုဒ်ကို အလိုအလျောက် ထည့်ပေးပါသည်။</span></div>
     </section>
     <section>
-      <h2>3 · Text on the certificate</h2>
+      <h2><span data-l="en">3 · Text on the certificate</span><span data-l="my">၃ · လက်မှတ်ပေါ်ရှိ စာသား</span></h2>
       <div class="lines" id="lines"></div>
-      <button id="addLine">Add text line</button>
+      <button id="addLine"><span data-l="en">Add text line</span><span data-l="my">စာကြောင်းထည့်ရန်</span></button>
       <div id="editor" hidden>
-        <label for="lText">Text (click a chip to insert a field)</label>
+        <label for="lText"><span data-l="en">Text (click a chip to insert a field)</span><span data-l="my">စာသား (အကွက်ထည့်ရန် ခလုတ်ကို နှိပ်ပါ)</span></label>
         <input id="lText">
         <div class="chips" id="chips"></div>
         <div class="grid four">
-          <div><label for="lSize">Size</label><input type="number" id="lSize" min="6" step="0.5"></div>
-          <div><label for="lAlign">Align</label><select id="lAlign"><option>left</option><option>center</option><option>right</option></select></div>
-          <div><label for="lColor">Colour</label><input type="color" id="lColor"></div>
-          <div><label for="lMax">Max width</label><input type="number" id="lMax" min="0" placeholder="none"></div>
+          <div><label for="lSize"><span data-l="en">Size</span><span data-l="my">အရွယ်အစား</span></label><input type="number" id="lSize" min="6" step="0.5"></div>
+          <div><label for="lAlign"><span data-l="en">Align</span><span data-l="my">ချိန်ညှိမှု</span></label><select id="lAlign"><option>left</option><option>center</option><option>right</option></select></div>
+          <div><label for="lColor"><span data-l="en">Colour</span><span data-l="my">အရောင်</span></label><input type="color" id="lColor"></div>
+          <div><label for="lMax"><span data-l="en">Max width</span><span data-l="my">အများဆုံးအကျယ်</span></label><input type="number" id="lMax" min="0" placeholder="none"></div>
         </div>
         <div class="grid four">
           <div><label for="lX">X</label><input type="number" id="lX" step="0.5"></div>
           <div><label for="lY">Y</label><input type="number" id="lY" step="0.5"></div>
           <div></div>
-          <div><label>&nbsp;</label><button id="delLine" class="x">Delete line</button></div>
+          <div><label>&nbsp;</label><button id="delLine" class="x"><span data-l="en">Delete line</span><span data-l="my">စာကြောင်းဖျက်ရန်</span></button></div>
         </div>
-        <div class="hint">Long text shrinks to fit the max width. Positions are in points (72 per inch).</div>
+        <div class="hint"><span data-l="en">Long text shrinks to fit the max width. Positions are in points (72 per inch).</span><span data-l="my">စာရှည်ပါက အများဆုံးအကျယ်နှင့်ကိုက်ညီအောင် အလိုအလျောက် ချုံ့ပေးပါသည်။ တည်နေရာများကို point ဖြင့် တိုင်းပါသည် (တစ်လက်မလျှင် ၇၂ point)။</span></div>
       </div>
     </section>
     <section>
-      <h2>4 · QR code</h2>
+      <h2><span data-l="en">4 · QR code</span><span data-l="my">၄ · QR ကုဒ်</span></h2>
       <div class="grid four">
         <div><label for="qX">X</label><input type="number" id="qX"></div>
         <div><label for="qY">Y</label><input type="number" id="qY"></div>
-        <div><label for="qSize">Size</label><input type="number" id="qSize" min="60"></div>
+        <div><label for="qSize"><span data-l="en">Size</span><span data-l="my">အရွယ်အစား</span></label><input type="number" id="qSize" min="60"></div>
       </div>
-      <div class="hint">Keep the size at 70 or more so phones can read a printed certificate.</div>
+      <div class="hint"><span data-l="en">Keep the size at 70 or more so phones can read a printed certificate.</span><span data-l="my">ပုံနှိပ်ထားသော လက်မှတ်ကို ဖုန်းဖြင့် ဖတ်နိုင်ရန် အရွယ်အစားကို ၇၀ နှင့်အထက် ထားပါ။</span></div>
     </section>
     <section>
-      <h2>5 · Save</h2>
-      <button class="primary" id="export">Download template.json</button>
+      <h2><span data-l="en">5 · Save</span><span data-l="my">၅ · သိမ်းဆည်းရန်</span></h2>
+      <button class="primary" id="export"><span data-l="en">Download template.json</span><span data-l="my">template.json ဒေါင်းလုဒ်လုပ်ရန်</span></button>
       <div class="msg" id="msg"></div>
     </section>
   </div>
   <section class="stick">
     <canvas id="stage"></canvas>
-    <div class="hint">Drag any text or the QR square to move it.</div>
+    <div class="hint"><span data-l="en">Drag any text or the QR square to move it.</span><span data-l="my">စာသား သို့မဟုတ် QR အကွက်ကို ဆွဲ၍ ရွှေ့နိုင်ပါသည်။</span></div>
   </section>
 </div>
 
@@ -180,7 +198,7 @@ function drawFields() {
 function drawLines() {
   const box = $("lines"); box.textContent = "";
   T.lines.forEach((l, i) => {
-    const b = document.createElement("button"); b.textContent = l.text || "(empty)"; if (i === sel) b.className = "sel";
+    const b = document.createElement("button"); b.textContent = l.text || L("(empty)", "(ဗလာ)"); if (i === sel) b.className = "sel";
     b.addEventListener("click", () => { sel = i; drawAll(); }); box.append(b);
   });
   const l = T.lines[sel]; $("editor").hidden = !l;
@@ -199,7 +217,7 @@ function drawAll() { drawFields(); drawLines(); drawQr(); render(); }
 $("addField").addEventListener("click", () => { T.fields.push({ key: slug("New field", -1), label: "New field", type: "text", required: false, sample: "" }); drawAll(); });
 $("addLine").addEventListener("click", () => { T.lines.push({ text: "New text", x: Math.round(T.page.w / 2), y: Math.round(T.page.h / 2), size: 16, align: "center", color: "#1c1917" }); sel = T.lines.length - 1; drawAll(); });
 $("delLine").addEventListener("click", () => { T.lines.splice(sel, 1); sel = -1; drawAll(); });
-const edit = (id, fn) => $(id).addEventListener("input", () => { const l = T.lines[sel]; if (!l) return; fn(l, $(id).value); render(); if (id === "lText") [...$("lines").children][sel].textContent = l.text || "(empty)"; });
+const edit = (id, fn) => $(id).addEventListener("input", () => { const l = T.lines[sel]; if (!l) return; fn(l, $(id).value); render(); if (id === "lText") [...$("lines").children][sel].textContent = l.text || L("(empty)", "(ဗလာ)"); });
 edit("lText", (l, v) => l.text = v); edit("lSize", (l, v) => l.size = Math.max(6, +v || 6)); edit("lAlign", (l, v) => l.align = v);
 edit("lColor", (l, v) => l.color = v); edit("lMax", (l, v) => { if (+v > 0) l.maxWidth = +v; else delete l.maxWidth; });
 edit("lX", (l, v) => l.x = +v || 0); edit("lY", (l, v) => l.y = +v || 0);
@@ -217,7 +235,7 @@ $("bgFile").addEventListener("change", e => {
       T.lines.forEach(l => { l.x = Math.round(l.x * sx); l.y = Math.round(l.y * sy); }); T.qr.x = Math.round(T.qr.x * sx); T.qr.y = Math.min(Math.round(T.qr.y * sy), T.page.h - T.qr.size); }
     T.background = "background." + (f.type === "image/png" ? "png" : "jpg");
     bgReady = true; sizeStage(); drawAll();
-    $("msg").textContent = `Save your image in the template folder as ${T.background}.`;
+    $("msg").textContent = L(`Save your image in the template folder as ${T.background}.`, `သင့်ပုံကို template ဖိုလ်ဒါထဲတွင် ${T.background} အမည်ဖြင့် သိမ်းပါ။`);
   };
   bg.src = URL.createObjectURL(f);
 });
@@ -225,7 +243,7 @@ $("fontFile").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
   await CertRender.loadFont(await f.arrayBuffer());
   T.font = { file: "font." + f.name.split(".").pop().toLowerCase(), weight: +$("weight").value }; render();
-  $("msg").textContent = `Save your font in the template folder as ${T.font.file}.`;
+  $("msg").textContent = L(`Save your font in the template folder as ${T.font.file}.`, `သင့်ဖောင့်ကို template ဖိုလ်ဒါထဲတွင် ${T.font.file} အမည်ဖြင့် သိမ်းပါ။`);
 });
 $("importFile").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -233,14 +251,14 @@ $("importFile").addEventListener("change", async e => {
     const t = JSON.parse(await f.text());
     if (!t.page || !Array.isArray(t.fields) || !Array.isArray(t.lines) || !t.qr) throw 0;
     T = t; sel = -1; $("locale").value = T.locale || "en-GB"; if (T.font) $("weight").value = T.font.weight || 600;
-    sizeStage(); drawAll(); $("msg").textContent = "Template loaded. Choose its background image above to see it.";
-  } catch (err) { $("msg").textContent = "That file is not a certificate template."; }
+    sizeStage(); drawAll(); $("msg").textContent = L("Template loaded. Choose its background image above to see it.", "ပုံစံကို ဖွင့်ပြီးပါပြီ။ မြင်နိုင်ရန် အထက်တွင် ၎င်း၏နောက်ခံပုံကို ရွေးပါ။");
+  } catch (err) { $("msg").textContent = L("That file is not a certificate template.", "ထိုဖိုင်သည် လက်မှတ်ပုံစံဖိုင် မဟုတ်ပါ။"); }
 });
 $("export").addEventListener("click", () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(T, null, 2) + "\n"], { type: "application/json" }));
   a.download = "template.json"; a.click();
-  $("msg").textContent = `Downloaded. Put template.json, ${T.background}${T.font ? " and " + T.font.file : ""} in the site's template folder.`;
+  $("msg").textContent = L(`Downloaded. Put template.json, ${T.background}${T.font ? " and " + T.font.file : ""} in the site's template folder.`, `ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။ template.json၊ ${T.background}${T.font ? "၊ " + T.font.file : ""} တို့ကို ဝက်ဘ်ဆိုက်၏ template ဖိုလ်ဒါထဲသို့ ထည့်ပါ။`);
 });
 
 /* dragging */
@@ -268,6 +286,7 @@ stage.addEventListener("pointermove", e => {
 const drop = () => { if (drag) { drag = null; drawLines(); render(); } };
 stage.addEventListener("pointerup", drop); stage.addEventListener("pointercancel", drop);
 
+document.addEventListener("langchange", drawAll);
 sizeStage(); drawAll();
 </script>
 </body>

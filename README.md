@@ -2,6 +2,8 @@
 
 Issue certificates that anyone can check with a phone. Staff fill in a short form, the certificate is drawn onto your own design with a serial number and a QR code, and every issue is recorded in a Google Sheet you own. Scanning the QR opens a page that says whether the certificate is genuine.
 
+The interface is available in English and Myanmar (Burmese), switchable on every page.
+
 It needs no server and no paid service: a static website (Vercel, Netlify, GitHub Pages or any web host) and one Google Sheet.
 
 ## How it works

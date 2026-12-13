@@ -5,8 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Certificate check</title>
+<script src="lib/lang.js"></script>
 <style>
-  body{font-family:system-ui,sans-serif;background:#f4f4f5;color:#18181b;margin:0;padding:24px;display:flex;justify-content:center}
+  html[lang=my] [data-l=en],html:not([lang=my]) [data-l=my]{display:none!important}
+  html[lang=my] body{line-height:1.8}
+  .langbtn{cursor:pointer;font-family:inherit}
+  .langbtn{display:block;margin:18px auto 0;padding:6px 14px;border:1px solid #d4d4d8;border-radius:6px;background:#fff;font-size:13px;color:#3f3f46}
+  body{font-family:system-ui,"Noto Sans Myanmar","Myanmar Text","Pyidaungsu",sans-serif;background:#f4f4f5;color:#18181b;margin:0;padding:24px;display:flex;justify-content:center}
   main{max-width:440px;width:100%}
   h1{font-size:18px;margin:8px 0 16px;text-align:center}
   #box{background:#fff;border-radius:14px;padding:28px 22px;text-align:center;border-top:8px solid #a1a1aa;box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -24,22 +29,23 @@
   <h1 id="org"></h1>
   <div id="box">
     <div id="icon">…</div>
-    <div id="title">Checking</div>
+    <div id="title">…</div>
     <div id="sub"></div>
     <dl id="info">
-      <dt>Certificate no.</dt><dd id="no"></dd>
-      <dt>Certificate date</dt><dd id="date"></dd>
+      <dt><span data-l="en">Certificate no.</span><span data-l="my">လက်မှတ်အမှတ်</span></dt><dd id="no"></dd>
+      <dt><span data-l="en">Certificate date</span><span data-l="my">လက်မှတ်ရက်စွဲ</span></dt><dd id="date"></dd>
     </dl>
   </div>
-  <p class="note">The number printed on the certificate must match the one shown here.</p>
+  <p class="note"><span data-l="en">The number printed on the certificate must match the one shown here.</span><span data-l="my">လက်မှတ်ပေါ်တွင် ရိုက်နှိပ်ထားသော အမှတ်သည် ဤနေရာတွင် ပြထားသော အမှတ်နှင့် တူညီရပါမည်။</span></p>
+  <div data-langslot></div>
 </main>
 <script src="config.js"></script>
 <script>
 const CFG = window.CERT_CONFIG || {};
 const $ = id => document.getElementById(id);
 const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
-const org = CFG.orgName || "this organisation";
-$("org").textContent = (CFG.orgName ? CFG.orgName + " · " : "") + "Certificate check";
+let org = "";
+function heading() { org = CFG.orgName || L("this organisation", "ဤအဖွဲ့အစည်း"); $("org").textContent = (CFG.orgName ? CFG.orgName + " · " : "") + L("Certificate check", "လက်မှတ် စစ်ဆေးခြင်း"); }
 
 function show(cls, icon, title, sub, no, date) {
   $("box").className = cls; $("icon").textContent = icon; $("title").textContent = title; $("sub").textContent = sub;
@@ -48,6 +54,7 @@ function show(cls, icon, title, sub, no, date) {
 
 async function check() {
   const t = location.hash.slice(1);
+  if (t) heading();
   if (!t) {
     // No certificate code in the address: show the staff page here, keeping this address.
     document.title = (CFG.orgName ? CFG.orgName + " · " : "") + "Certificates";
@@ -55,9 +62,9 @@ async function check() {
     document.body.innerHTML = '<iframe src="issue/" title="Certificates" style="border:0;width:100vw;height:100vh;display:block"></iframe>';
     return;
   }
-  if (t === "demo") return show("warn", "!", "Demo certificate", "This QR code comes from the demo. It is a sample, not a real certificate.");
-  if (!CFG.publicKey) return show("warn", "!", "Not set up", "This site has no public key yet. Add it to config.js.");
-  const bad = () => show("bad", "✕", "Not valid", `This QR code was not issued by ${org}.`);
+  if (t === "demo") return show("warn", "!", L("Demo certificate", "စမ်းသုံး လက်မှတ်"), L("This QR code comes from the demo. It is a sample, not a real certificate.", "ဤ QR ကုဒ်သည် စမ်းသုံးမုဒ်မှ ထုတ်ထားခြင်းဖြစ်သည်။ နမူနာသာဖြစ်ပြီး လက်မှတ်အစစ် မဟုတ်ပါ။"));
+  if (!CFG.publicKey) return show("warn", "!", L("Not set up", "မတပ်ဆင်ရသေးပါ"), L("This site has no public key yet. Add it to config.js.", "ဤဝက်ဘ်ဆိုက်တွင် public key မရှိသေးပါ။ config.js တွင် ထည့်ပါ။"));
+  const bad = () => show("bad", "✕", L("Not valid", "မမှန်ကန်ပါ"), L(`This QR code was not issued by ${org}.`, `ဤ QR ကုဒ်ကို ${org} က ထုတ်ပေးထားခြင်း မဟုတ်ပါ။`));
   const m = t.match(/^([A-Za-z0-9-]{1,24})\.(\d{4})(\d{2})(\d{2})\.([A-Za-z0-9_-]{86})$/);
   if (!m) return bad();
   const [, no, y, mo, d, sig] = m;
@@ -66,20 +73,21 @@ async function check() {
     const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, unb64(sig), new TextEncoder().encode(`CERT1|${no}|${y}${mo}${d}`));
     if (!ok) return bad();
   } catch (e) {
-    return show("warn", "!", "Could not check", "The check could not run in this browser. Try a current version of Chrome, Safari or Firefox.");
+    return show("warn", "!", L("Could not check", "စစ်ဆေး၍မရပါ"), L("The check could not run in this browser. Try a current version of Chrome, Safari or Firefox.", "ဤဘရောက်ဆာတွင် စစ်ဆေး၍မရပါ။ Chrome, Safari သို့မဟုတ် Firefox ၏ နောက်ဆုံးဗားရှင်းဖြင့် စမ်းကြည့်ပါ။"));
   }
   const date = `${y}-${mo}-${d}`;
   if (CFG.backend) {
     try {
       const stop = new AbortController(); setTimeout(() => stop.abort(), 9000);
       const s = await (await fetch(CFG.backend + "?serial=" + encodeURIComponent(no), { signal: stop.signal })).json();
-      if (s.ok && s.revoked) return show("bad", "✕", "Revoked", `${org} has cancelled this certificate.`, no, date);
-      if (s.ok && s.found === false) return show("bad", "✕", "Not in the register", `Do not accept this certificate without contacting ${org}.`, no, date);
+      if (s.ok && s.revoked) return show("bad", "✕", L("Revoked", "ပယ်ဖျက်ပြီး"), L(`${org} has cancelled this certificate.`, `${org} က ဤလက်မှတ်ကို ပယ်ဖျက်ထားပါသည်။`), no, date);
+      if (s.ok && s.found === false) return show("bad", "✕", L("Not in the register", "မှတ်ပုံတင်စာရင်းတွင် မတွေ့ပါ"), L(`Do not accept this certificate without contacting ${org}.`, `${org} သို့ ဆက်သွယ်မေးမြန်းခြင်းမပြုဘဲ ဤလက်မှတ်ကို လက်မခံပါနှင့်။`), no, date);
     } catch (e) { /* register unreachable: the signature result still stands */ }
   }
-  show("ok", "✓", "Valid", `Issued by ${org}.`, no, date);
+  show("ok", "✓", L("Valid", "မှန်ကန်ပါသည်"), L(`Issued by ${org}.`, `${org} က ထုတ်ပေးထားပါသည်။`), no, date);
 }
 check(); addEventListener("hashchange", () => location.reload());
+document.addEventListener("langchange", () => { if (location.hash.slice(1)) check(); });
 </script>
 </body>
 </html>

@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Setup guide · Certificate QR Verify</title>
+<script src="../lib/lang.js"></script>
 <style>
+  html[lang=my] [data-l=en],html:not([lang=my]) [data-l=my]{display:none!important}
+  html[lang=my] body{line-height:1.8}
+  .langbtn{cursor:pointer;font-family:inherit}
   :root{--ink:#1c1917;--mute:#57534e;--line:#e7e5e4;--bg:#fafaf9;--accent:#1f3a5f}
   *{box-sizing:border-box}
-  body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;font-size:16px;line-height:1.6}
+  body{font-family:system-ui,"Noto Sans Myanmar","Myanmar Text","Pyidaungsu",sans-serif;background:var(--bg);color:var(--ink);margin:0;font-size:16px;line-height:1.6}
   header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   header h1{font-size:18px;margin:0;margin-right:auto}
   .navlink{font-size:13px;padding:6px 12px;border:1px solid #d6d3d1;border-radius:6px;color:var(--accent);text-decoration:none;background:#fff}
@@ -23,11 +27,12 @@
 </head>
 <body>
 <header>
-  <h1>Setup guide</h1>
-  <a class="navlink" href="../">Certificates</a>
-  <a class="navlink" href="../designer/">Template designer</a>
+  <h1><span data-l="en">Setup guide</span><span data-l="my">တပ်ဆင်အသုံးပြုနည်း လမ်းညွှန်</span></h1>
+  <a class="navlink" href="../"><span data-l="en">Certificates</span><span data-l="my">လက်မှတ်များ</span></a>
+  <a class="navlink" href="../designer/"><span data-l="en">Template designer</span><span data-l="my">ပုံစံ ဒီဇိုင်းဆွဲရန်</span></a>
 </header>
 <main>
+<div data-l="en">
   <section>
     <p class="lead">Each organisation runs its own copy of this site, with its own certificate design, its own Google Sheet and its own signing key. Nothing is shared between organisations, and this demo site stores nothing you upload.</p>
     <p>Setting up takes about 30 minutes and needs no paid service: a free GitHub account, a Google account and any static web host.</p>
@@ -101,6 +106,82 @@
       <li>To cancel a certificate, type <code>REVOKED</code> in its Status cell in the Sheet.</li>
     </ul>
   </section>
+</div>
+<div data-l="my">
+  <section>
+    <p class="lead">အဖွဲ့အစည်းတစ်ခုစီသည် ဤဝက်ဘ်ဆိုက်၏ ကိုယ်ပိုင်မိတ္တူကို ကိုယ်ပိုင်လက်မှတ်ဒီဇိုင်း၊ ကိုယ်ပိုင် Google Sheet နှင့် ကိုယ်ပိုင် လက်မှတ်ထိုးသော့ (signing key) တို့ဖြင့် သုံးစွဲရပါသည်။ အဖွဲ့အစည်းများအကြား မည်သည့်အရာမျှ မျှဝေထားခြင်း မရှိပါ။ ဤစမ်းသုံးဝက်ဘ်ဆိုက်သည် သင်တင်သည့် မည်သည့်အရာကိုမျှ သိမ်းဆည်းမထားပါ။</p>
+    <p>တပ်ဆင်ရန် မိနစ် ၃၀ ခန့် ကြာပြီး အခကြေးငွေပေးရသော ဝန်ဆောင်မှု မလိုအပ်ပါ။ အခမဲ့ GitHub အကောင့်၊ Google အကောင့်နှင့် static ဝက်ဘ်ဆိုက် တင်နိုင်သည့် ဝန်ဆောင်မှုတစ်ခုသာ လိုအပ်ပါသည်။</p>
+  </section>
+
+  <section>
+    <h2><b>၁</b> ကိုယ်ပိုင်မိတ္တူ ပြုလုပ်ပါ</h2>
+    <ol>
+      <li>GitHub ပေါ်ရှိ ပရောဂျက်ကို ဖွင့်ပြီး <strong>Fork</strong> ကို နှိပ်ပါ (သို့မဟုတ် ZIP အဖြစ် ဒေါင်းလုဒ်လုပ်ပါ)။</li>
+      <li>ယခု ဖိုင်အားလုံး၏ ကိုယ်ပိုင်မိတ္တူ ရရှိပါပြီ။ အောက်ပါအဆင့်များတွင် <code>config.js</code> နှင့် <code>template</code> ဖိုလ်ဒါထဲရှိ ဖိုင် နှစ်ခု သုံးခုကိုသာ ပြောင်းလဲရပါမည်။</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><b>၂</b> လက်မှတ်အလွတ်ကို ပြင်ဆင်ပါ</h2>
+    <ol>
+      <li>သင့်လက်မှတ်ဒီဇိုင်းကို ပြုလုပ်ခဲ့သည့် ဆော့ဖ်ဝဲဖြင့် ဖွင့်ပါ (Canva, Word, Photoshop စသည်)။</li>
+      <li>လက်မှတ်တစ်ခုနှင့်တစ်ခု ကွဲပြားမည့် စာသားများကို ဖယ်ရှားပါ - အမည်၊ ရက်စွဲ၊ အမှတ်၊ ငွေပမာဏ။ မပြောင်းလဲသည့်အရာများကို ထားခဲ့ပါ - လိုဂို၊ ခေါင်းစဉ်၊ လက်မှတ်ရေးထိုးထားချက်များ၊ ဘောင်များ။</li>
+      <li>QR ကုဒ်အတွက် ၃ စင်တီမီတာပတ်လည်ခန့် နေရာလွတ် ချန်ထားပါ။</li>
+      <li>ပုံနှိပ်သည့်အခါ ကြည်လင်စေရန် အနည်းဆုံး pixel ၂၀၀၀ အကျယ်ရှိသော <strong>JPEG သို့မဟုတ် PNG</strong> ပုံတစ်ပုံအဖြစ် ထုတ်ယူပါ။</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><b>၃</b> ပုံစံကို နေရာချပါ</h2>
+    <ol>
+      <li><a href="../designer/">ပုံစံ ဒီဇိုင်းဆွဲရန်</a> စာမျက်နှာကို ဖွင့်ပြီး သင့်လက်မှတ်အလွတ်ပုံကို ရွေးပါ။</li>
+      <li>ဝန်ထမ်းများ ဖြည့်ရမည့်အချက်များကို စာရင်းပြုစုပါ (ဥပမာ အမည်၊ ငွေပမာဏ၊ ရက်စွဲ)။ တစ်ခုစီသည် ဝန်ထမ်းဖောင်ပေါ်တွင် အကွက်တစ်ခု ဖြစ်လာပါမည်။</li>
+      <li>လက်မှတ်ပေါ်ရှိ စာသားတစ်ခုစီအတွက် စာကြောင်းတစ်ကြောင်း ထည့်ပြီး နေရာသို့ ဆွဲရွှေ့ပါ။ <code>{name}</code> ကဲ့သို့ ခလုတ်ဖြင့် အကွက်ကို ထည့်ပါ။ လက်မှတ်အမှတ် ပေါ်စေလိုသည့်နေရာတွင် <code>{serial}</code> ကို သုံးပါ။</li>
+      <li>QR အကွက်ကို ၎င်း၏နေရာလွတ်သို့ ဆွဲရွှေ့ပါ။</li>
+      <li><strong>template.json ဒေါင်းလုဒ်လုပ်ရန်</strong> ကို နှိပ်ပါ။</li>
+      <li><code>template.json</code> နှင့် သင့်ပုံကို သင့်မိတ္တူ၏ <code>template</code> ဖိုလ်ဒါထဲသို့ ထည့်ပြီး နမူနာဖိုင်များကို အစားထိုးပါ။ ပုံ၏အမည်ကို ဒီဇိုင်းစာမျက်နှာက ပြောသည့်အတိုင်း ပေးပါ (<code>background.jpg</code> သို့မဟုတ် <code>background.png</code>)။ ဖောင့်ရွေးထားပါက ပြထားသည့်အမည်ဖြင့် ထည့်ပါ။</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><b>၄</b> မှတ်ပုံတင်စာရင်း ပြုလုပ်ပါ</h2>
+    <ol>
+      <li>Google Sheet အသစ်တစ်ခု ပြုလုပ်ပြီး <strong>Extensions → Apps Script</strong> ကို ဖွင့်ပါ။</li>
+      <li>နမူနာကုဒ်ကို ဖျက်ပြီး သင့်မိတ္တူထဲရှိ <code>backend/Code.gs</code> တစ်ခုလုံးကို ကူးထည့်ကာ သိမ်းပါ။</li>
+      <li><code>setup</code> function ကို ရွေးပြီး <strong>Run</strong> ကို နှိပ်ပါ။ သင့်ကိုယ်ပိုင် script ဖြစ်သောကြောင့် Google က အတည်မပြုရသေးသော app ဟု သတိပေးပါမည်။ ဆက်လက်လုပ်ဆောင်ပြီး ခွင့်ပြုပါ။</li>
+      <li>အသစ်ပေါ်လာသော <strong>Staff</strong> tab တွင် ဝန်ထမ်းများကို စာရင်းသွင်းပါ - အမည်၊ အနည်းဆုံး စာလုံး ၈ လုံးရှိသော လျှို့ဝှက်ကုဒ်နှင့် <code>yes</code>။</li>
+      <li><strong>Deploy → New deployment → Web app</strong> ကို နှိပ်ပါ။ <em>Execute as</em> ကို <strong>Me</strong>၊ <em>Who has access</em> ကို <strong>Anyone</strong> ထားပါ။ web app URL ကို ကူးယူပါ။</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><b>၅</b> ဝက်ဘ်ဆိုက်နှင့် ချိတ်ဆက်ပါ</h2>
+    <p>သင့်မိတ္တူထဲရှိ <code>config.js</code> ကို ပြင်ပါ -</p>
+    <ul>
+      <li><code>orgName</code> - စစ်ဆေးသည့်စာမျက်နှာတွင် ပြမည့် သင့်အဖွဲ့အစည်းအမည်။</li>
+      <li><code>backend</code> - အဆင့် ၄ မှ web app URL။</li>
+      <li><code>publicKey</code> - Sheet ၏ <strong>Setup</strong> tab ထဲရှိ တန်ဖိုး။</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><b>၆</b> ထုတ်ဝေပါ</h2>
+    <ol>
+      <li>သင့်မိတ္တူကို static ဝက်ဘ်ဆိုက်အဖြစ် တင်ပါ။ GitHub တွင် <strong>Settings → Pages</strong> မှ <code>main</code> branch ကို ရွေးပါ။ Vercel နှင့် Netlify တို့တွင်လည်း build အဆင့်မလိုဘဲ အလားတူ တင်နိုင်ပါသည်။</li>
+      <li>သင့်ဝက်ဘ်ဆိုက်လိပ်စာကို ဖွင့်ပြီး ဝန်ထမ်းလျှို့ဝှက်ကုဒ်ဖြင့် ဝင်ကာ စမ်းသပ်လက်မှတ်တစ်ခု ထုတ်ပေးကြည့်ပါ။</li>
+      <li>၎င်း၏ QR ကုဒ်ကို စကင်ဖတ်ပါ။ တူညီသော လက်မှတ်အမှတ်နှင့်အတူ <strong>မှန်ကန်ပါသည်</strong> ဟု ပြရပါမည်။</li>
+    </ol>
+  </section>
+
+  <section class="note">
+    <h2>သတိပြုရန်</h2>
+    <ul>
+      <li>Google Sheet ကို ပြင်ဆင်ခွင့်ရှိသူတိုင်းသည် script ထဲရှိ လက်မှတ်ထိုးသော့ကို ဖတ်နိုင်ပါသည်။ Sheet ကို တတ်နိုင်သမျှ လူနည်းနည်းနှင့်သာ မျှဝေပါ။ ဝန်ထမ်းများသည် လျှို့ဝှက်ကုဒ်သာ လိုအပ်ပါသည်။</li>
+      <li>သင့်ဝက်ဘ်ဆိုက်လိပ်စာသည် QR ကုဒ်တိုင်းထဲတွင် ပါဝင်ပါသည်။ နောင်တွင် ဝက်ဘ်ဆိုက်ကို ရွှေ့ပါက လိပ်စာဟောင်းကို ဆက်လက်အလုပ်လုပ်စေပါ၊ သို့မဟုတ် လက်မှတ်များကို ပြန်လည်ထုတ်ပေးပါ။</li>
+      <li>လက်မှတ်တစ်ခုကို ပယ်ဖျက်ရန် Sheet ထဲရှိ ၎င်း၏ Status အကွက်တွင် <code>REVOKED</code> ဟု ရိုက်ထည့်ပါ။</li>
+    </ul>
+  </section>
+</div>
 </main>
 </body>
 </html>
