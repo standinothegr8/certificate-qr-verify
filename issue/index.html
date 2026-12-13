@@ -36,6 +36,7 @@
     <label for="pass">Staff passcode</label>
     <input type="password" id="pass" autocomplete="current-password">
     <button class="primary" id="signin">Sign in</button>
+    <button id="demo" style="width:100%;margin-top:10px" hidden>Try the demo (nothing is recorded)</button>
     <div class="msg" id="loginMsg"></div>
   </section>
 </div>
@@ -97,10 +98,19 @@ async function start() {
   bg.src = TDIR + T.background;
   if (T.font && T.font.file) await CertRender.loadFont(`url(${TDIR}${T.font.file})`);
   render();
-  if (!CFG.backend) say("loginMsg", "This site is not connected to a register yet. Add the web app URL to config.js.", "warn");
+  if (!CFG.backend) {
+    say("loginMsg", "This site is not connected to a register yet, so it runs as a demo. Add the web app URL to config.js to issue real certificates.", "warn");
+    $("demo").hidden = false;
+  }
 }
+let demoMode = false, demoCount = 0;
+$("demo").addEventListener("click", () => {
+  demoMode = true; $("whoName").textContent = "Demo"; $("who").hidden = false;
+  $("login").hidden = true; $("app").hidden = false; render();
+});
 
 async function call(body) {
+  if (demoMode) return { ok: true, serial: "DEMO" + String(++demoCount).padStart(2, "0"), token: "demo", staff: "Demo" };
   const r = await fetch(CFG.backend, { method: "POST", body: JSON.stringify(body) });
   if (!r.ok) throw new Error("net");
   return r.json();
