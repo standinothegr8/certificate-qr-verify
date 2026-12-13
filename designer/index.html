@@ -31,15 +31,31 @@
   .hint{font-size:12px;color:var(--mute);margin-top:6px}
   .msg{font-size:13px;margin-top:8px;min-height:18px;color:var(--green)}
   .x{color:var(--red)}
+  .how{max-width:1352px;margin:14px auto 0;padding:12px 18px;background:#fff;border:1px solid var(--line);border-radius:10px;width:calc(100% - 48px)}
+  .how summary{cursor:pointer;font-weight:600} .how ol{margin:8px 0;padding-left:22px} .how li{margin:3px 0} .how p{margin:6px 0 0;color:var(--mute);font-size:13px}
+  code{background:#f5f5f4;border-radius:4px;padding:0 4px}
   @media(min-width:901px){.stick{position:sticky;top:12px}}
 </style>
 </head>
 <body>
 <header>
   <a class="navlink" href="../">← Back to certificates</a>
+  <a class="navlink" href="../guide/" style="margin-right:8px">Setup guide</a>
   <h1>Certificate template designer</h1>
   <p>Everything stays in this browser. When the layout looks right, download <code>template.json</code> and put it in the site's <code>template/</code> folder together with your background image.</p>
 </header>
+<details class="how" open>
+  <summary>How this works</summary>
+  <ol>
+    <li><strong>Prepare a blank certificate:</strong> export your design as a JPEG or PNG without the text that changes (name, date, number), and leave an empty space for the QR code.</li>
+    <li><strong>Choose it below</strong> under “Background and font”.</li>
+    <li><strong>List what staff fill in</strong>, such as Name and Date. Each becomes a box on the staff form.</li>
+    <li><strong>Add text lines and drag them into place.</strong> Click a chip like <code>{name}</code> to insert a field; <code>{serial}</code> is the certificate number.</li>
+    <li><strong>Drag the QR square</strong> to its space.</li>
+    <li><strong>Download template.json</strong> and put it, with your image, in the <code>template</code> folder of your own copy of the site.</li>
+  </ol>
+  <p>Your image never leaves this browser. This page only produces the layout file; each organisation uses it in its own copy of the site. The <a href="../guide/">setup guide</a> covers the rest.</p>
+</details>
 <div class="wrap">
   <div>
     <section>

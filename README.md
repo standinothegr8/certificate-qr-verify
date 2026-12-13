@@ -26,6 +26,8 @@ If the register cannot be reached, the verifier falls back to the signature chec
 
 ## Setup
 
+The same steps, with more detail on preparing a blank certificate, are in the site's own guide at `guide/`.
+
 ### 1. Create the register
 
 1. Create a new Google Sheet and open **Extensions → Apps Script**.

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup guide · Certificate QR Verify</title>
+<style>
+  :root{--ink:#1c1917;--mute:#57534e;--line:#e7e5e4;--bg:#fafaf9;--accent:#1f3a5f}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;font-size:16px;line-height:1.6}
+  header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0;margin-right:auto}
+  .navlink{font-size:13px;padding:6px 12px;border:1px solid #d6d3d1;border-radius:6px;color:var(--accent);text-decoration:none;background:#fff}
+  main{max-width:760px;margin:auto;padding:24px}
+  section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+  h2 b{background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;font-size:13px;flex:none}
+  p{margin:6px 0;color:var(--mute)} ol,ul{margin:8px 0;padding-left:22px} li{margin:4px 0}
+  code{background:#f5f5f4;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:14px}
+  .lead{font-size:17px;color:var(--ink)}
+  .note{border-left:4px solid #b08d3c;background:#fffbeb}
+</style>
+</head>
+<body>
+<header>
+  <h1>Setup guide</h1>
+  <a class="navlink" href="../">Certificates</a>
+  <a class="navlink" href="../designer/">Template designer</a>
+</header>
+<main>
+  <section>
+    <p class="lead">Each organisation runs its own copy of this site, with its own certificate design, its own Google Sheet and its own signing key. Nothing is shared between organisations, and this demo site stores nothing you upload.</p>
+    <p>Setting up takes about 30 minutes and needs no paid service: a free GitHub account, a Google account and any static web host.</p>
+  </section>
+
+  <section>
+    <h2><b>1</b> Make your own copy</h2>
+    <ol>
+      <li>Open the project on GitHub and click <strong>Fork</strong> (or download it as a ZIP).</li>
+      <li>You now have your own copy of every file. The steps below change three things in it: <code>config.js</code> and the two or three files in the <code>template</code> folder.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><b>2</b> Prepare your blank certificate</h2>
+    <ol>
+      <li>Open your certificate design in whatever you made it with (Canva, Word, Photoshop and so on).</li>
+      <li>Remove the text that changes from one certificate to the next: the name, the date, the number, the amount. Keep everything that stays the same: logo, title, signatures, borders.</li>
+      <li>Leave an empty area about 3 cm square for the QR code.</li>
+      <li>Export it as one <strong>JPEG or PNG</strong> image, at least 2000 pixels wide so it prints sharply.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><b>3</b> Lay out the template</h2>
+    <ol>
+      <li>Open the <a href="../designer/">Template designer</a> and choose your blank certificate image.</li>
+      <li>List what staff will fill in, for example Name, Amount, Date. Each one becomes a box on the staff form.</li>
+      <li>Add a text line for each piece of text on the certificate and drag it into place. Insert a field with its chip, such as <code>{name}</code>. Use <code>{serial}</code> where the certificate number should appear.</li>
+      <li>Drag the QR square to its empty area.</li>
+      <li>Click <strong>Download template.json</strong>.</li>
+      <li>Put <code>template.json</code> and your image into the <code>template</code> folder of your copy, replacing the samples. Name the image as the designer tells you (<code>background.jpg</code> or <code>background.png</code>). If you chose a font, add it as <code>font.ttf</code> or the name shown.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><b>4</b> Create the register</h2>
+    <ol>
+      <li>Create a new Google Sheet and open <strong>Extensions → Apps Script</strong>.</li>
+      <li>Replace the sample code with the whole of <code>backend/Code.gs</code> from your copy, and save.</li>
+      <li>Choose the <code>setup</code> function and click <strong>Run</strong>. Google warns that the app is unverified because it is your own script; continue and allow access.</li>
+      <li>In the new <strong>Staff</strong> tab, list your staff: a name, a passcode of at least 8 characters, and <code>yes</code>.</li>
+      <li>Click <strong>Deploy → New deployment → Web app</strong>. Set <em>Execute as</em> to <strong>Me</strong> and <em>Who has access</em> to <strong>Anyone</strong>. Copy the web app URL.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><b>5</b> Connect the site</h2>
+    <p>Edit <code>config.js</code> in your copy:</p>
+    <ul>
+      <li><code>orgName</code>: your organisation's name, shown on the verification screen.</li>
+      <li><code>backend</code>: the web app URL from step 4.</li>
+      <li><code>publicKey</code>: the value in the Sheet's <strong>Setup</strong> tab.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><b>6</b> Publish</h2>
+    <ol>
+      <li>Host your copy as a static site. On GitHub: <strong>Settings → Pages</strong>, deploy from the <code>main</code> branch. Vercel and Netlify work the same way with no build step.</li>
+      <li>Open your site's address, sign in with a staff passcode, and issue a test certificate.</li>
+      <li>Scan its QR code. It should show <strong>Valid</strong> with the same certificate number.</li>
+    </ol>
+  </section>
+
+  <section class="note">
+    <h2>Keep in mind</h2>
+    <ul>
+      <li>Anyone who can edit the Google Sheet can read the signing key in its script. Share the Sheet with as few people as possible; staff only need a passcode.</li>
+      <li>The address of your site is inside every QR code. If you move the site later, keep the old address working or re-issue the certificates.</li>
+      <li>To cancel a certificate, type <code>REVOKED</code> in its Status cell in the Sheet.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
